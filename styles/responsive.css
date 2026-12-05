@@ -24,7 +24,7 @@
   }
 
   .brand-note,
-  .header-actions a,
+  .header-actions > a,
   .main-nav a[data-i18n="navCommunity"],
   .saved,
   .ticker-update,
@@ -34,6 +34,12 @@
 
   .main-nav {
     gap: 15px;
+  }
+
+  .search-panel {
+    position: fixed;
+    top: 72px;
+    right: 16px;
   }
 
   .ticker {

@@ -16,7 +16,14 @@
       <a class="brand" href="index.html">the netgame <span>•</span></a>
       <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
-        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <div class="search-widget">
+          <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search" aria-expanded="false" aria-controls="site-search-panel">⌕</button>
+          <div class="search-panel" id="site-search-panel" role="search" aria-label="Buscar artículos" data-i18n-attr="aria-label:searchPanel" hidden>
+            <label class="sr-only" for="site-search-input" data-i18n="searchPanel">Buscar artículos</label>
+            <input id="site-search-input" type="search" autocomplete="off" placeholder="Escribe título, tema o etiqueta..." data-i18n-attr="placeholder:searchPlaceholder" />
+            <div class="search-results" id="search-results" aria-live="polite"></div>
+          </div>
+        </div>
         <a href="#" data-i18n="account">Mi cuenta</a>
         <div class="language-picker">
           <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
@@ -125,6 +132,7 @@
   </footer>
     <script src="scripts/translations.js"></script>
     <script src="scripts/articles.js"></script>
+    <script src="scripts/search.js"></script>
     <script src="scripts/home.js"></script>
 </body>
 </html>

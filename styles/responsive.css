@@ -42,12 +42,18 @@
     right: 16px;
   }
 
+  .accessibility-menu {
+    position: fixed;
+    top: 72px;
+    right: 16px;
+  }
+
   .ticker {
     overflow: hidden;
   }
 
   .hero-story h1 {
-    font-size: 32px;
+    font-size: calc(32px * var(--font-scale));
   }
 
   .card-grid,
@@ -67,23 +73,23 @@
   }
 
   .article-page h1 {
-    font-size: 34px;
+    font-size: calc(34px * var(--font-scale));
   }
 
   .article-body {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale));
   }
 
-  .category-heading h1 { font-size: 34px; }
+  .category-heading h1 { font-size: calc(34px * var(--font-scale)); }
 
   .saved-page { min-height: auto; }
 
-  .saved-card h1 { font-size: 31px; }
+  .saved-card h1 { font-size: calc(31px * var(--font-scale)); }
 
   .category-card {
     grid-template-columns: 1fr;
     gap: 10px;
   }
 
-  .category-card-copy h2 { font-size: 22px; }
+  .category-card-copy h2 { font-size: calc(22px * var(--font-scale)); }
 }

@@ -11,8 +11,78 @@
   --purple: #c97ee7;
   --purple-dark: #a45bc4;
   --purple-selected: #30243c;
+  --input-bg: #111016;
+  --article-text: #ddd7e4;
+  --badge-bg: #e6e1d8;
+  --badge-text: #242025;
+  --accent-glow: rgb(164 91 196 / 16%);
+  --font-scale: 1;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f3f7;
+  --surface: #ffffff;
+  --surface-alt: #eeeaf3;
+  --text: #211c27;
+  --muted: #5e5965;
+  --muted-light: #57515e;
+  --faint: #706b76;
+  --line: #ddd8e4;
+  --line-dark: #ece9f0;
+  --purple: #664080;
+  --purple-dark: #57376f;
+  --purple-selected: #eee6f4;
+  --input-bg: #ffffff;
+  --article-text: #322d38;
+  --badge-bg: #e8e1ef;
+  --badge-text: #322d38;
+  --accent-glow: rgb(102 64 128 / 12%);
+  color-scheme: light;
+}
+
+:root[data-theme="sepia"] {
+  --bg: #f1e8d5;
+  --surface: #faf4e5;
+  --surface-alt: #ece0c8;
+  --text: #3d3123;
+  --muted: #6c5a43;
+  --muted-light: #66553e;
+  --faint: #88765c;
+  --line: #d9c8a6;
+  --line-dark: #e5d8bd;
+  --purple: #79522a;
+  --purple-dark: #63401e;
+  --purple-selected: #e8dcc2;
+  --input-bg: #f5ebd6;
+  --article-text: #3d3123;
+  --badge-bg: #e8d5aa;
+  --badge-text: #3d3123;
+  --accent-glow: rgb(121 82 42 / 12%);
+  color-scheme: light;
+}
+
+:root[data-theme="deuteranopia"] {
+  --bg: #edf4f7;
+  --surface: #fbfdfe;
+  --surface-alt: #dceaf0;
+  --text: #1a2831;
+  --muted: #4d606b;
+  --muted-light: #445963;
+  --faint: #62747d;
+  --line: #c8d8e0;
+  --line-dark: #dce7ec;
+  --purple: #005a8b;
+  --purple-dark: #00476f;
+  --purple-selected: #d9ecf4;
+  --input-bg: #ffffff;
+  --article-text: #1a2831;
+  --badge-bg: #f2d578;
+  --badge-text: #1a2831;
+  --accent-glow: rgb(0 90 139 / 12%);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +92,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: calc(15px * var(--font-scale));
   line-height: 1.5;
 }
 

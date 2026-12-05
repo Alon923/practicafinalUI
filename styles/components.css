@@ -342,6 +342,82 @@
   outline: 2px solid var(--purple);
   outline-offset: 2px;
 }
+/* Modo sepia sorpresa */
+.sepia-surprise-layer {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sepia-surprise-creature {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 4px 5px rgb(61 49 35 / 35%));
+  will-change: transform, opacity;
+}
+
+.sepia-surprise-creature svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sepia-tentacles {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sepia-tentacle-wave 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes sepia-tentacle-wave {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+.sepia-surprise-message {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  color: var(--text);
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.35;
+  text-align: center;
+}
+
+.sepia-surprise-message strong {
+  color: var(--purple);
+}
+
+.sepia-surprise-message b {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sepia-surprise-target {
+  outline: 3px dashed var(--purple);
+  outline-offset: 4px;
+  animation: sepia-link-pulse 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes sepia-link-pulse {
+  from { outline-color: var(--purple); }
+  to { outline-color: var(--purple-dark); }
+}
+/* Fin Modo sepia sorpresa */
 
 .ticker time,
 .footer-bottom { color: var(--faint); }

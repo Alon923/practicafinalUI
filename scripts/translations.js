@@ -20,6 +20,10 @@
       themeLight: "Claro",
       themeSepia: "Sepia",
       themeDeuteranopia: "Deuteranopía",
+      // Modo sepia sorpresa
+      sepiaSurpriseTitle: "¡Sepia a la vista!",
+      sepiaSurpriseAction: "Va a abrir:",
+      // Fin Modo sepia sorpresa
       readingProgress: "Progreso de lectura",
       navigation: "Navegación principal",
       menuOpen: "Abrir menú",
@@ -128,6 +132,10 @@
       themeLight: "Light",
       themeSepia: "Sepia",
       themeDeuteranopia: "Deuteranopia",
+      // Modo sepia sorpresa
+      sepiaSurpriseTitle: "Cuttlefish spotted!",
+      sepiaSurpriseAction: "Opening:",
+      // Fin Modo sepia sorpresa
       readingProgress: "Reading progress",
       navigation: "Main navigation",
       menuOpen: "Open menu",

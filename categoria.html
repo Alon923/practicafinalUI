@@ -34,6 +34,35 @@
             <button type="button" data-language-choice="en" role="menuitem">English</button>
           </div>
         </div>
+        <div class="accessibility-picker">
+          <button class="accessibility-toggle" type="button" aria-label="Opciones de accesibilidad" data-i18n-attr="aria-label:accessibilityOptions" aria-controls="accessibility-menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="4.5" r="1.5"></circle>
+              <path d="M12 8v5m0-4-5 2m5-2 5 2m-5 2-4 7m4-7 4 7"></path>
+            </svg>
+          </button>
+          <div class="accessibility-menu" id="accessibility-menu" aria-labelledby="accessibility-title" hidden>
+            <h2 id="accessibility-title" data-i18n="accessibilityTitle">Accesibilidad</h2>
+            <div class="accessibility-font-setting">
+              <div class="accessibility-font-heading">
+                <label for="accessibility-font-size" data-i18n="fontSize">Tamaño del texto</label>
+                <output id="accessibility-font-value" for="accessibility-font-size">100%</output>
+              </div>
+              <div class="accessibility-font-control">
+                <span aria-hidden="true">A−</span>
+                <input id="accessibility-font-size" type="range" min="0" max="4" step="1" value="1" />
+                <span aria-hidden="true">A+</span>
+              </div>
+            </div>
+            <fieldset class="accessibility-theme-options">
+              <legend data-i18n="colorMode">Modo de color</legend>
+              <label><input type="radio" name="accessibility-theme" value="dark" /><span data-i18n="themeDark">Oscuro</span></label>
+              <label><input type="radio" name="accessibility-theme" value="light" /><span data-i18n="themeLight">Claro</span></label>
+              <label><input type="radio" name="accessibility-theme" value="sepia" /><span data-i18n="themeSepia">Sepia</span></label>
+              <label><input type="radio" name="accessibility-theme" value="deuteranopia" /><span data-i18n="themeDeuteranopia">Deuteranopía</span></label>
+            </fieldset>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -61,6 +90,7 @@
   </main>
 
   <script src="scripts/translations.js"></script>
+  <script src="scripts/accessibility.js"></script>
   <script src="scripts/articles.js"></script>
   <script src="scripts/search.js"></script>
   <script src="scripts/category.js"></script>

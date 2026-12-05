@@ -47,7 +47,7 @@ if (category) {
           <p class="metadata">${escapeHtml(article.minutesAgo)} <b>${escapeHtml(article.category)}</b></p>
           <h2><a href="noticias.html?id=${encodeURIComponent(article.id)}">${escapeHtml(article.title)}</a></h2>
           <p>${escapeHtml(article.summary)}</p>
-          <span class="byline">${escapeHtml(article.author)} · ${escapeHtml(article.readingTime)} de lectura</span>
+          <span class="byline">${escapeHtml(article.author)} · ${calculateReadingTime(article.body)} min de lectura</span>
         </div>
       </article>
     `).join("");

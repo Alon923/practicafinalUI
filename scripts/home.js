@@ -12,9 +12,19 @@ const i18n = window.netgameI18n;
 const featured = i18n.localizeArticle(articles.find((article) => article.featured) || articles[0]);
 const remaining = articles.filter((article) => article.id !== featured.id);
 
+const latestArticle = articles.reduce((latest, article) =>
+  Date.parse(article.createdAt) > Date.parse(latest.createdAt) ? article : latest
+);
+const localizedLatestArticle = i18n.localizeArticle(latestArticle);
 const tickerTitle = document.querySelector("#ticker-title");
 if (tickerTitle) {
-  tickerTitle.textContent = featured.title;
+  tickerTitle.textContent = localizedLatestArticle.title;
+  tickerTitle.href = articleUrl(latestArticle);
+}
+
+const tickerUpdate = document.querySelector(".ticker-update");
+if (tickerUpdate) {
+  tickerUpdate.textContent = `${i18n.t("tickerPublished")} ${latestArticle.minutesAgo.toLowerCase()}`;
 }
 
 const featuredStory = document.querySelector("#featured-story");

@@ -4,7 +4,7 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
-const categories = ["News", "Reviews", "Hardware", "Guides"];
+const categories = ["News", "Reviews", "Hardware", "Guides", "Games"];
 const params = new URLSearchParams(window.location.search);
 const requestedCategory = params.get("tipo");
 const category = categories.find((item) => item.toLowerCase() === requestedCategory?.toLowerCase());
@@ -57,7 +57,7 @@ if (category) {
   if (title) title.textContent = "Sección no encontrada";
   if (count) count.textContent = "";
   if (empty) {
-    empty.textContent = "Elige News, Reviews, Hardware o Guides para ver los artículos.";
+    empty.textContent = "Elige News, Reviews, Hardware, Guides o Games para ver los artículos.";
     empty.hidden = false;
   }
 }

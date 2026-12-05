@@ -166,6 +166,96 @@ const articles = [
       "Cada recorrido contiene enemigos específicos y recompensas que pueden resultar útiles mucho antes del final del contenido.",
       "Conviene explorar sin prisa y llevar diferentes tipos de daño, ya que los nuevos jefes cambian sus patrones con frecuencia."
     ]
+  },
+  {
+    id: "xbox-hardware-holidays-2026",
+    title: "Xbox presenta nuevos accesorios para jugar durante las fiestas",
+    kicker: "HARDWARE Y ACCESORIOS",
+    category: "HARDWARE",
+    tags: ["News", "Hardware"],
+    summary: "Mandos personalizados, ediciones especiales y accesorios para PC y consola destacan en la selección de hardware de Xbox para estas fiestas.",
+    author: "Lucía Martín",
+    minutesAgo: "HACE 1 DÍA",
+    date: "4 de diciembre de 2026",
+    image: "https://picsum.photos/seed/xbox-accessories-2026/1200/620",
+    imageAlt: "Mando y accesorios para videojuegos sobre un escritorio",
+    body: [
+      "Xbox ha reunido una selección de accesorios para distintos presupuestos, desde mandos personalizables de Design Lab hasta ediciones temáticas de Gears of War: E-Day y Forza Horizon 6.",
+      "La propuesta también incluye periféricos para PC, como teclados, ratones y auriculares, además de bases de carga y opciones para jugar fuera de casa.",
+      "Entre las novedades destaca el mando Xbox Nano, de formato compacto. La variedad de accesorios muestra cómo los fabricantes amplían sus ecosistemas más allá de la consola."
+    ]
+  },
+  {
+    id: "where-winds-meet-dlss-5",
+    title: "Where Winds Meet incorpora DLSS 5 y nuevas mejoras visuales en PC",
+    kicker: "TECNOLOGÍA PARA JUEGOS",
+    category: "HARDWARE",
+    tags: ["News", "Hardware", "Games"],
+    summary: "La tecnología de NVIDIA llega al juego de acción y mundo abierto con mejoras de iluminación y materiales, mientras el equipo conserva el control artístico.",
+    author: "Sergio Vidal",
+    minutesAgo: "HACE 11 DÍAS",
+    date: "24 de noviembre de 2026",
+    image: "https://picsum.photos/seed/where-winds-dlss/800/480",
+    imageAlt: "Paisaje de fantasía oriental con canales y montañas",
+    body: [
+      "NVIDIA anunció la llegada de DLSS 5 a Where Winds Meet, ampliando la lista de juegos compatibles con su tecnología de renderizado neuronal.",
+      "La propuesta busca añadir detalle a la iluminación y los materiales de las escenas. Según la compañía, los desarrolladores pueden ajustar el resultado para mantener la dirección artística del juego.",
+      "El anuncio refleja cómo las técnicas de reconstrucción de imagen y renderizado asistido por IA se están convirtiendo en parte habitual de las novedades gráficas para PC."
+    ]
+  },
+  {
+    id: "path-of-exile-2-full-release",
+    title: "Path of Exile 2 prepara su lanzamiento completo para el 11 de diciembre",
+    kicker: "LANZAMIENTOS DE PC",
+    category: "JUEGOS",
+    tags: ["News", "Games", "Hardware"],
+    summary: "La versión completa dejará atrás el acceso anticipado con nuevas clases, contenido de campaña y compatibilidad con tecnologías GeForce.",
+    author: "Noor Haddad",
+    minutesAgo: "HACE 2 DÍAS",
+    date: "3 de diciembre de 2026",
+    image: "https://picsum.photos/seed/path-of-exile-2-release/800/480",
+    imageAlt: "Aventurero de fantasía frente a un paisaje oscuro",
+    body: [
+      "Grinding Gear Games prepara la salida de Path of Exile 2 del acceso anticipado para el 11 de diciembre, cuando el juego pasará a estar disponible como título gratuito.",
+      "La actualización añadirá los dos actos finales de la campaña, las clases Duelista y Sombra y nuevas actividades para el final del juego. También se esperan ajustes de equilibrio y mejoras de rendimiento.",
+      "NVIDIA ha confirmado compatibilidad con DLSS Super Resolution y Reflex desde el lanzamiento. Estas opciones buscan mejorar la nitidez y reducir la latencia en los combates."
+    ]
+  },
+  {
+    id: "state-of-decay-3-preview",
+    title: "State of Decay 3 llegará a Xbox PC Game Preview en marzo de 2027",
+    kicker: "PRÓXIMOS VIDEOJUEGOS",
+    category: "JUEGOS",
+    tags: ["News", "Games"],
+    summary: "Undead Labs abrirá el acceso anticipado del juego de supervivencia en PC el 2 de marzo y planea desarrollarlo junto a la comunidad.",
+    author: "Iván Ortega",
+    minutesAgo: "HACE 3 DÍAS",
+    date: "2 de diciembre de 2026",
+    image: "https://picsum.photos/seed/state-of-decay-3/800/480",
+    imageAlt: "Supervivientes exploran una ciudad tras un apocalipsis zombi",
+    body: [
+      "Undead Labs anunció que State of Decay 3 llegará a Xbox PC Game Preview el 2 de marzo de 2027. El acceso anticipado permitirá que más jugadores prueben el juego y aporten comentarios.",
+      "La propuesta mantiene el enfoque de supervivencia de la serie: formar una comunidad, buscar recursos y defenderse de una amenaza zombi que puede extenderse por el mapa.",
+      "El estudio prevé publicar actualizaciones importantes durante el acceso anticipado y utilizar las opiniones de los jugadores para orientar el desarrollo antes del lanzamiento completo."
+    ]
+  },
+  {
+    id: "where-winds-meet-jiangnan",
+    title: "Where Winds Meet prepara su expansión Jiangnan para el 25 de diciembre",
+    kicker: "EXPANSIONES",
+    category: "JUEGOS",
+    tags: ["News", "Games"],
+    summary: "La mayor expansión del juego hasta ahora abrirá la región de Hangzhou con nuevas historias, actividades y zonas de exploración.",
+    author: "Clara Benítez",
+    minutesAgo: "HACE 1 DÍA",
+    date: "4 de diciembre de 2026",
+    image: "https://picsum.photos/seed/where-winds-jiangnan/800/480",
+    imageAlt: "Canales y puentes iluminados en una ciudad de fantasía",
+    body: [
+      "La expansión Jiangnan llegará gratis a Where Winds Meet el 25 de diciembre. Su primera zona será Hangzhou, una ciudad inspirada en la China de la dinastía Song.",
+      "El anuncio describe una región extensa con más de 50 actividades y nuevas misiones, incluida una historia de misterio con elementos de terror folclórico.",
+      "El contenido se ampliará en enero de 2027 con un arma nueva y otra campaña, mientras Jiangnan sirve de punto de partida para futuras zonas."
+    ]
   }
 ];
 

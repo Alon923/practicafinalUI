@@ -21,3 +21,4 @@
 - Comentarios?? 
 - Sesiones?? ns
 - Easter eggs → IMPORTANTE → modo SEPIA
+- Barra de progreso de lectura en la parte superior de la pantalla

@@ -1,0 +1,336 @@
+(() => {
+  const translations = {
+    es: {
+      homeTitle: "the netgame · Noticias y análisis",
+      homeDescription: "Noticias, análisis y reviews de videojuegos y hardware.",
+      articlePageTitle: "Noticias · the netgame",
+      categoryPageTitle: "Sección · the netgame",
+      categoryDescription: "Todas las noticias, reviews, artículos de hardware y guías de the netgame.",
+      brandNoteLine1: "Noticias, análisis y",
+      brandNoteLine2: "hardware para el siguiente",
+      brandNoteLine3: "fotograma.",
+      search: "Buscar",
+      account: "Mi cuenta",
+      language: "Lenguaje",
+      navigation: "Navegación principal",
+      menuOpen: "Abrir menú",
+      navNews: "Noticias",
+      navReviews: "Análisis",
+      navHardware: "Hardware",
+      navGuides: "Guías",
+      navGames: "Juegos",
+      navCommunity: "Comunidad",
+      savedNews: "Noticias guardadas",
+      tickerLive: "● EN DIRECTO",
+      tickerUpdate: "Actualizado hace 12 min",
+      featuredLabel: "PORTADA DE JUEGOS",
+      featuredBadge: "ANÁLISIS DE JUEGO",
+      newsReviewsHeading: "Noticias y análisis",
+      latestNews: "Todas las últimas noticias",
+      bestForGaming: "Lo mejor para jugar",
+      allReviews: "Todos los análisis de juegos",
+      filterPC: "PC",
+      filterConsole: "Consola",
+      filterPeripherals: "Periféricos",
+      filterGuides: "Guías",
+      filterEmpty: "No hay artículos con esta etiqueta.",
+      weekendFeature: "LA JUGADA DEL FIN DE SEMANA",
+      readStory: "Leer la noticia",
+      trending: "TENDENCIAS",
+      trendAction: "Juegos de acción",
+      trendRPG: "Juegos de rol",
+      trendCoop: "Juegos cooperativos",
+      trendPC: "Lanzamientos de PC",
+      newsletterLabel: "NOTICIAS DIARIAS",
+      newsletterHeadline: "Las mejores noticias de videojuegos y hardware, cada día.",
+      newsletterDescription: "Análisis de rendimiento enviados semanalmente.",
+      emailLabel: "Tu correo electrónico",
+      emailPlaceholder: "Escribe tu correo",
+      emailSubmit: "Quiero recibir noticias",
+      emailDisclaimer: "Sin spam. Puedes darte de baja cuando quieras.",
+      footerDescription: "Análisis independientes. Al día con el hardware y el software.",
+      footerSections: "SECCIONES",
+      footerNews: "Noticias",
+      footerReviews: "Análisis",
+      footerHardware: "Hardware",
+      footerAbout: "NOSOTROS",
+      footerTeam: "El equipo",
+      footerEthics: "Ética",
+      footerContact: "Contacto",
+      footerFollow: "SÍGUENOS",
+      footerPrivacy: "Privacidad",
+      footerTerms: "Términos",
+      footerAccessibility: "Accesibilidad",
+      copyright: "© 2026 the netgame. Todos los derechos reservados.",
+      articleNotFoundLabel: "ARTÍCULO NO ENCONTRADO",
+      articleNotFoundMessage: "Esta noticia no existe o ya no está disponible.",
+      backHome: "Volver al inicio",
+      moreNews: "Más noticias",
+      categoryEyebrow: "THE NETGAME · SECCIONES",
+      categoryEmpty: "No hay artículos en esta sección.",
+      sectionNotFound: "Sección no encontrada",
+      chooseCategory: "Elige una sección para ver los artículos.",
+      oneArticle: "artículo",
+      manyArticles: "artículos",
+      by: "Por",
+      readingTime: "de lectura",
+      live: "EN DIRECTO",
+      kickerLabels: {
+        "ANÁLISIS DE JUEGOS": "ANÁLISIS DE JUEGOS",
+        "DESDE EL CAMPO DE BATALLA": "DESDE EL CAMPO DE BATALLA",
+        "HARDWARE": "HARDWARE",
+        "ESTRATEGIA": "ESTRATEGIA",
+        "JUEGOS": "JUEGOS",
+        "GUÍAS": "GUÍAS",
+        "HARDWARE Y ACCESORIOS": "HARDWARE Y ACCESORIOS",
+        "TECNOLOGÍA PARA JUEGOS": "TECNOLOGÍA PARA JUEGOS",
+        "LANZAMIENTOS DE PC": "LANZAMIENTOS DE PC",
+        "PRÓXIMOS VIDEOJUEGOS": "PRÓXIMOS VIDEOJUEGOS",
+        "EXPANSIONES": "EXPANSIONES"
+      }
+    },
+    en: {
+      homeTitle: "the netgame · News & Reviews",
+      homeDescription: "Video game and hardware news, reviews, and features.",
+      articlePageTitle: "News · the netgame",
+      categoryPageTitle: "Section · the netgame",
+      categoryDescription: "Video game news, reviews, hardware stories, and guides from the netgame.",
+      brandNoteLine1: "News, reviews, and",
+      brandNoteLine2: "hardware for the next",
+      brandNoteLine3: "frame.",
+      search: "Search",
+      account: "My account",
+      language: "Language",
+      navigation: "Main navigation",
+      menuOpen: "Open menu",
+      navNews: "News",
+      navReviews: "Reviews",
+      navHardware: "Hardware",
+      navGuides: "Guides",
+      navGames: "Games",
+      navCommunity: "Community",
+      savedNews: "Saved stories",
+      tickerLive: "● LIVE",
+      tickerUpdate: "Updated 12 min ago",
+      featuredLabel: "GAMES SPOTLIGHT",
+      featuredBadge: "GAME REVIEW",
+      newsReviewsHeading: "News & reviews",
+      latestNews: "All the latest news",
+      bestForGaming: "Top picks for gaming",
+      allReviews: "All game reviews",
+      filterPC: "PC",
+      filterConsole: "Console",
+      filterPeripherals: "Peripherals",
+      filterGuides: "Guides",
+      filterEmpty: "There are no stories with this tag.",
+      weekendFeature: "WEEKEND FEATURE",
+      readStory: "Read the story",
+      trending: "TRENDING",
+      trendAction: "Action games",
+      trendRPG: "Role-playing games",
+      trendCoop: "Co-op games",
+      trendPC: "PC releases",
+      newsletterLabel: "DAILY NEWS",
+      newsletterHeadline: "The best gaming and hardware news, every day.",
+      newsletterDescription: "Performance analysis delivered weekly.",
+      emailLabel: "Your email",
+      emailPlaceholder: "Enter your email",
+      emailSubmit: "Get the newsletter",
+      emailDisclaimer: "No spam. Unsubscribe whenever you like.",
+      footerDescription: "Independent reviews. Keeping up with hardware and software.",
+      footerSections: "SECTIONS",
+      footerNews: "News",
+      footerReviews: "Reviews",
+      footerHardware: "Hardware",
+      footerAbout: "ABOUT",
+      footerTeam: "Our team",
+      footerEthics: "Ethics",
+      footerContact: "Contact",
+      footerFollow: "FOLLOW US",
+      footerPrivacy: "Privacy",
+      footerTerms: "Terms",
+      footerAccessibility: "Accessibility",
+      copyright: "© 2026 the netgame. All rights reserved.",
+      articleNotFoundLabel: "STORY NOT FOUND",
+      articleNotFoundMessage: "This story does not exist or is no longer available.",
+      backHome: "Back to home",
+      moreNews: "More stories",
+      categoryEyebrow: "THE NETGAME · SECTIONS",
+      categoryEmpty: "There are no stories in this section.",
+      sectionNotFound: "Section not found",
+      chooseCategory: "Choose a section to browse stories.",
+      oneArticle: "story",
+      manyArticles: "stories",
+      by: "By",
+      readingTime: "read",
+      live: "LIVE",
+      kickerLabels: {
+        "ANÁLISIS DE JUEGOS": "GAME REVIEWS",
+        "DESDE EL CAMPO DE BATALLA": "FROM THE BATTLEFIELD",
+        "HARDWARE": "HARDWARE",
+        "ESTRATEGIA": "STRATEGY",
+        "JUEGOS": "GAMES",
+        "GUÍAS": "GUIDES",
+        "HARDWARE Y ACCESORIOS": "HARDWARE & ACCESSORIES",
+        "TECNOLOGÍA PARA JUEGOS": "GAMING TECHNOLOGY",
+        "LANZAMIENTOS DE PC": "PC RELEASES",
+        "PRÓXIMOS VIDEOJUEGOS": "UPCOMING GAMES",
+        "EXPANSIONES": "EXPANSIONS"
+      }
+    }
+  };
+
+  const categoryLabels = {
+    es: { JUEGOS: "JUEGOS", HARDWARE: "HARDWARE", GUÍAS: "GUÍAS" },
+    en: { JUEGOS: "GAMES", HARDWARE: "HARDWARE", GUÍAS: "GUIDES" }
+  };
+  const tagLabels = {
+    es: {
+      News: "Noticias",
+      Reviews: "Análisis",
+      Hardware: "Hardware",
+      Guides: "Guías",
+      Games: "Juegos",
+      Consola: "Consola",
+      Periféricos: "Periféricos"
+    },
+    en: {
+      News: "News",
+      Reviews: "Reviews",
+      Hardware: "Hardware",
+      Guides: "Guides",
+      Games: "Games",
+      Consola: "Console",
+      Periféricos: "Peripherals"
+    }
+  };
+  const language = localStorage.getItem("the-netgame-language") === "en" ? "en" : "es";
+  document.documentElement.lang = language;
+
+  function t(key) {
+    return translations[language][key] || key;
+  }
+
+  function localizeArticle(article) {
+    const localizedContent = language === "en" && article.translations
+      ? article.translations.en
+      : null;
+    const localized = Object.assign({}, article, localizedContent || {});
+    localized.category = categoryLabels[language][article.category] || article.category;
+    localized.kicker = translations[language].kickerLabels[article.kicker] || article.kicker;
+    return localized;
+  }
+
+  function translateTag(tag) {
+    return tagLabels[language][tag] || tag;
+  }
+
+  function formatDate(dateValue) {
+    return new Intl.DateTimeFormat(language, {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(new Date(dateValue));
+  }
+
+  function formatTickerDate(dateValue) {
+    return new Intl.DateTimeFormat(language, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(new Date(dateValue)).toLocaleUpperCase(language);
+  }
+
+  function formatReadingTime(minutes) {
+    return `${minutes} min ${t("readingTime")}`;
+  }
+
+  function formatRelativeTime(amount, unit) {
+    if (language === "en") {
+      const englishUnit = unit === "day" ? "day" : "hour";
+      return `${amount} ${englishUnit}${amount === 1 ? "" : "s"} ago`;
+    }
+    const spanishUnit = unit === "day"
+      ? (amount === 1 ? "DÍA" : "DÍAS")
+      : (amount === 1 ? "HORA" : "HORAS");
+    return `HACE ${amount} ${spanishUnit}`;
+  }
+
+  function applyStaticTranslations() {
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      element.textContent = t(element.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach((element) => {
+      element.getAttribute("data-i18n-attr").split(";").forEach((entry) => {
+        const [attribute, key] = entry.split(":");
+        element.setAttribute(attribute, t(key));
+      });
+    });
+
+    const tickerDate = document.querySelector("#ticker-date");
+    if (tickerDate) tickerDate.textContent = formatTickerDate(new Date());
+  }
+
+  function initializeLanguagePicker() {
+    const picker = document.querySelector(".language-picker");
+    const toggle = document.querySelector("[data-language-toggle]");
+    const menu = document.querySelector("[data-language-menu]");
+    if (!picker || !toggle || !menu) return;
+
+    toggle.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      toggle.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+
+    menu.querySelectorAll("[data-language-choice]").forEach((option) => {
+      const isSelected = option.getAttribute("data-language-choice") === language;
+      option.setAttribute("aria-pressed", String(isSelected));
+      if (isSelected) option.setAttribute("aria-current", "true");
+
+      option.addEventListener("click", () => {
+        const selectedLanguage = option.getAttribute("data-language-choice");
+        if (selectedLanguage === language) {
+          menu.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          return;
+        }
+        localStorage.setItem("the-netgame-language", selectedLanguage);
+        window.location.reload();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!picker.contains(event.target)) {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+
+  window.netgameI18n = {
+    language,
+    t,
+    localizeArticle,
+    translateTag,
+    formatDate,
+    formatReadingTime,
+    formatRelativeTime,
+    formatTickerDate
+  };
+
+  applyStaticTranslations();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeLanguagePicker);
+  } else {
+    initializeLanguagePicker();
+  }
+})();

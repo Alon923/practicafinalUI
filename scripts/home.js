@@ -35,7 +35,7 @@ if (featuredStory) {
 
 const rail = document.querySelector("#news-rail");
 if (rail) {
-  rail.innerHTML = remaining.slice(0, 3).map((article) => `
+  rail.innerHTML = remaining.slice(0, 7).map((article) => `
     <article class="rail-story">
       <a href="${articleUrl(article)}">
         <p class="metadata">${escapeHtml(article.minutesAgo)} <b>${escapeHtml(article.category)}</b></p>

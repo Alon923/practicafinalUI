@@ -1,18 +1,15 @@
 # TODOs
 
 ## Paginas que hacer
-- Menu de accesibilidad
+- [x] Menú de accesibilidad (tamaño de texto, modos sepia, claro, oscuro y deuteranopía)
 - Hacer pagina de noticias generica (osea lista de todas)
 - Contacto, sobre nosotros, ayuda, type xi
 
 
 ## Otras cosas
-- Hacer accesibilidad
-    - Sepia, deutocosa, tamaño letra
-
 - Apartado de favoritos (guardar noticias) → cookies??
-- Buscador
-
+- Mejorar Buscador
+- Mateo tiene que decir funcionalidad extra
 - Comentarios?? 
 - Sesiones?? ns
-- Easter eggs → IMPORTANTE → modo SEPIA
+- Easter eggs → IMPORTANTE

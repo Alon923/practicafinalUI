@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Todas las noticias, reviews, artículos de hardware y guías de the netgame." />
-  <title>Sección · the netgame</title>
+  <meta name="description" content="Todas las noticias, reviews, artículos de hardware y guías de the netgame." data-i18n-attr="content:categoryDescription" />
+  <title data-i18n="categoryPageTitle">Sección · the netgame</title>
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/layout.css" />
   <link rel="stylesheet" href="styles/components.css" />
@@ -14,37 +14,46 @@
   <header class="site-header">
     <div class="topbar container">
       <a class="brand" href="index.html">the netgame <span>•</span></a>
-      <p class="brand-note">News, reviews, and<br />hardware for the next<br />frame.</p>
+      <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
-        <button aria-label="Buscar">⌕</button>
-        <a href="#">Mi cuenta</a>
-        <span>⚙</span>
+        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <a href="#" data-i18n="account">Mi cuenta</a>
+        <div class="language-picker">
+          <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span data-i18n="language">Lenguaje</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="language-menu" id="language-menu" data-language-menu role="menu" hidden>
+            <button type="button" data-language-choice="es" role="menuitem">Español</button>
+            <button type="button" data-language-choice="en" role="menuitem">English</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <nav class="main-nav container" aria-label="Navegación principal">
-      <a data-category="News" href="categoria.html?tipo=News">News</a>
-      <a data-category="Reviews" href="categoria.html?tipo=Reviews">Reviews</a>
-      <a data-category="Hardware" href="categoria.html?tipo=Hardware">Hardware</a>
-      <a data-category="Guides" href="categoria.html?tipo=Guides">Guides</a>
-      <a data-category="Games" href="categoria.html?tipo=Games">Games</a>
-      <a href="#">Community</a>
-      <a class="saved" href="#">♧ &nbsp; Noticias guardadas</a>
+    <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
+      <a data-category="News" href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a data-category="Reviews" href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a data-category="Hardware" href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a data-category="Guides" href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a data-category="Games" href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a href="#" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved" href="#">♧ &nbsp; <span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
   </header>
 
   <main class="container category-page">
     <header class="category-heading">
       <div>
-        <p class="section-label">THE NETGAME · SECCIONES</p>
+        <p class="section-label" data-i18n="categoryEyebrow">THE NETGAME · SECCIONES</p>
         <h1 id="category-title">Noticias</h1>
       </div>
       <p id="category-count" aria-live="polite"></p>
     </header>
     <div class="category-grid" id="category-articles"></div>
-    <p class="category-empty" id="category-empty" hidden>No hay artículos en esta sección.</p>
+    <p class="category-empty" id="category-empty" hidden data-i18n="categoryEmpty">No hay artículos en esta sección.</p>
   </main>
 
+  <script src="scripts/translations.js"></script>
   <script src="scripts/articles.js"></script>
   <script src="scripts/category.js"></script>
 </body>

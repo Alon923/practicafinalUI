@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noticias · the netgame</title>
+  <title data-i18n="articlePageTitle">Noticias · the netgame</title>
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/layout.css" />
   <link rel="stylesheet" href="styles/components.css" />
@@ -13,29 +13,38 @@
   <header class="site-header">
     <div class="topbar container">
       <a class="brand" href="index.html">the netgame <span>•</span></a>
-      <p class="brand-note">News, reviews, and<br />hardware for the next<br />frame.</p>
+      <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
-        <button aria-label="Buscar">⌕</button>
-        <a href="#">Mi cuenta</a>
-        <span>⚙</span>
+        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <a href="#" data-i18n="account">Mi cuenta</a>
+        <div class="language-picker">
+          <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span data-i18n="language">Lenguaje</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="language-menu" id="language-menu" data-language-menu role="menu" hidden>
+            <button type="button" data-language-choice="es" role="menuitem">Español</button>
+            <button type="button" data-language-choice="en" role="menuitem">English</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <nav class="main-nav container" aria-label="Navegación principal">
-      <a href="categoria.html?tipo=News">News</a>
-      <a href="categoria.html?tipo=Reviews">Reviews</a>
-      <a href="categoria.html?tipo=Hardware">Hardware</a>
-      <a href="categoria.html?tipo=Guides">Guides</a>
-      <a href="#">Community</a>
-      <a class="saved" href="#">♧ &nbsp; Noticias guardadas</a>
+    <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
+      <a href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a href="#" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved" href="#">♧ &nbsp; <span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
   </header>
 
   <main class="container section-grid">
     <div id="article-not-found" hidden>
-      <p class="section-label">ARTÍCULO NO ENCONTRADO</p>
-      <h1>Esta noticia no existe o ya no está disponible.</h1>
-      <a class="more-link" href="index.html">Volver al inicio&nbsp; →</a>
+      <p class="section-label" data-i18n="articleNotFoundLabel">ARTÍCULO NO ENCONTRADO</p>
+      <h1 data-i18n="articleNotFoundMessage">Esta noticia no existe o ya no está disponible.</h1>
+      <a class="more-link" href="index.html"><span data-i18n="backHome">Volver al inicio</span>&nbsp; →</a>
     </div>
 
     <article id="article-content" class="article-page">
@@ -55,10 +64,11 @@
     </article>
 
     <section class="related-section">
-      <div class="section-heading"><h2>Más noticias</h2></div>
+    <div class="section-heading"><h2 data-i18n="moreNews">Más noticias</h2></div>
       <div class="card-grid" id="related-articles"></div>
     </section>
   </main>
+  <script src="scripts/translations.js"></script>
   <script src="scripts/articles.js"></script>
   <script src="scripts/article.js"></script>
 </body>

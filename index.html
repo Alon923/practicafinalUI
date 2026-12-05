@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Noticias, análisis y reviews de videojuegos y hardware." />
-  <title>the netgame · Noticias y reviews</title>
+  <meta name="description" content="Noticias, análisis y reviews de videojuegos y hardware." data-i18n-attr="content:homeDescription" />
+  <title data-i18n="homeTitle">the netgame · Noticias y análisis</title>
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/layout.css" />
   <link rel="stylesheet" href="styles/components.css" />
@@ -14,31 +14,39 @@
   <header class="site-header">
     <div class="topbar container">
       <a class="brand" href="index.html">the netgame <span>•</span></a>
-      <p class="brand-note">News, reviews, and<br />hardware for the next<br />frame.</p>
+      <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
-        <button aria-label="Buscar">⌕</button>
-        <a href="#">Mi cuenta</a>
-        <span>⌄</span>
-        <span>⚙</span>
+        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <a href="#" data-i18n="account">Mi cuenta</a>
+        <div class="language-picker">
+          <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span data-i18n="language">Lenguaje</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="language-menu" id="language-menu" data-language-menu role="menu" hidden>
+            <button type="button" data-language-choice="es" role="menuitem">Español</button>
+            <button type="button" data-language-choice="en" role="menuitem">English</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <nav class="main-nav container" aria-label="Navegación principal">
-      <button class="menu-button" aria-label="Abrir menú">☰</button>
-      <a href="categoria.html?tipo=News">News</a>
-      <a href="categoria.html?tipo=Reviews">Reviews</a>
-      <a href="categoria.html?tipo=Hardware">Hardware</a>
-      <a href="categoria.html?tipo=Guides">Guides</a>
-      <a href="#">Community</a>
-      <a class="saved" href="#">♧ &nbsp; Noticias guardadas</a>
+    <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
+      <button class="menu-button" aria-label="Abrir menú" data-i18n-attr="aria-label:menuOpen">☰</button>
+      <a href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a href="#" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved" href="#">♧ &nbsp; <span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
 
     <div class="ticker container">
-      <span class="live">● EN DIRECTO</span>
+      <span class="live" data-i18n="tickerLive">● EN DIRECTO</span>
       <span id="ticker-title">Horizon Forbidden West: máquinas y mundo abierto</span>
       <span class="ticker-arrow">→</span>
-      <span class="ticker-update">Actualizado hace 12 mins</span>
-      <time>VIERNES, 5 DE NOVIEMBRE, 2026</time>
+      <span class="ticker-update" data-i18n="tickerUpdate">Actualizado hace 12 min</span>
+      <time id="ticker-date"></time>
     </div>
   </header>
 
@@ -48,54 +56,54 @@
 
       <aside class="news-rail">
         <div class="rail-heading">
-          <h2>Noticias y reviews</h2>
-          <span class="live">● EN DIRECTO</span>
+          <h2 data-i18n="newsReviewsHeading">Noticias y análisis</h2>
+          <span class="live" data-i18n="tickerLive">● EN DIRECTO</span>
         </div>
         <div id="news-rail"></div>
-        <a class="more-link" href="categoria.html?tipo=News">Todas las últimas novedades&nbsp; →</a>
+        <a class="more-link" href="categoria.html?tipo=News"><span data-i18n="latestNews">Todas las últimas noticias</span>&nbsp; →</a>
         </div>
       </aside>
     </section>
 
     <section class="review-section section-grid">
       <div class="section-heading">
-        <h2>Lo mejor para jugar</h2>
-        <a href="categoria.html?tipo=Reviews">Explora todas las reviews de juegos&nbsp; →</a>
+        <h2 data-i18n="bestForGaming">Lo mejor para jugar</h2>
+        <a href="categoria.html?tipo=Reviews"><span data-i18n="allReviews">Todos los análisis de juegos</span>&nbsp; →</a>
       </div>
       <div class="filters">
-        <button class="active" type="button" data-filter="Reviews" aria-pressed="true">Todas las reviews de juegos</button>
-        <button type="button" data-filter="PC" aria-pressed="false">PC</button>
-        <button type="button" data-filter="Consola" aria-pressed="false">Consola</button>
-        <button type="button" data-filter="Periféricos" aria-pressed="false">Periféricos</button>
-        <button type="button" data-filter="Guides" aria-pressed="false">Guías</button>
+        <button class="active" type="button" data-filter="Reviews" aria-pressed="true" data-i18n="allReviews">Todos los análisis de juegos</button>
+        <button type="button" data-filter="PC" aria-pressed="false" data-i18n="filterPC">PC</button>
+        <button type="button" data-filter="Consola" aria-pressed="false" data-i18n="filterConsole">Consola</button>
+        <button type="button" data-filter="Periféricos" aria-pressed="false" data-i18n="filterPeripherals">Periféricos</button>
+        <button type="button" data-filter="Guides" aria-pressed="false" data-i18n="filterGuides">Guías</button>
       </div>
       <div class="card-grid" id="article-grid" aria-live="polite"></div>
-      <p class="filter-empty" id="article-grid-empty" hidden>No hay artículos con esta etiqueta.</p>
+      <p class="filter-empty" id="article-grid-empty" hidden data-i18n="filterEmpty">No hay artículos con esta etiqueta.</p>
     </section>
 
     <section class="split-feature" id="weekend-feature"></section>
 
     <div class="trends">
-      <span>TENDENCIAS</span>
-      <a href="#">Juegos de acción&nbsp; ↗</a>
-      <a href="#">Juegos de rol&nbsp; ↗</a>
-      <a href="#">Juegos cooperativos&nbsp; ↗</a>
-      <a href="#">Lanzamientos de PC&nbsp; ↗</a>
+      <span data-i18n="trending">TENDENCIAS</span>
+      <a href="#"><span data-i18n="trendAction">Juegos de acción</span>&nbsp; ↗</a>
+      <a href="#"><span data-i18n="trendRPG">Juegos de rol</span>&nbsp; ↗</a>
+      <a href="#"><span data-i18n="trendCoop">Juegos cooperativos</span>&nbsp; ↗</a>
+      <a href="#"><span data-i18n="trendPC">Lanzamientos de PC</span>&nbsp; ↗</a>
     </div>
   </main>
 
   <section class="newsletter">
     <div class="newsletter-inner container">
       <div>
-        <p class="section-label">NOTICIAS DIARIAS</p>
-        <h2>Las mejores noticias de Gaming y Hardware diariamente.</h2>
-        <p>Benchmarks enviados semanalmente.</p>
+        <p class="section-label" data-i18n="newsletterLabel">NOTICIAS DIARIAS</p>
+        <h2 data-i18n="newsletterHeadline">Las mejores noticias de videojuegos y hardware, cada día.</h2>
+        <p data-i18n="newsletterDescription">Análisis de rendimiento enviados semanalmente.</p>
       </div>
       <form>
-        <label class="sr-only" for="email">Tu email</label>
-        <input id="email" type="email" placeholder="Escribe tu email" required />
-        <button type="submit">Dame noticias&nbsp; →</button>
-        <small>No spam. Desuscríbete cuando quieras.</small>
+        <label class="sr-only" for="email" data-i18n="emailLabel">Tu correo electrónico</label>
+        <input id="email" type="email" placeholder="Escribe tu correo" data-i18n-attr="placeholder:emailPlaceholder" required />
+        <button type="submit"><span data-i18n="emailSubmit">Quiero recibir noticias</span>&nbsp; →</button>
+        <small data-i18n="emailDisclaimer">Sin spam. Puedes darte de baja cuando quieras.</small>
       </form>
     </div>
   </section>
@@ -104,17 +112,18 @@
     <div class="footer-grid container">
       <div>
         <a class="brand" href="index.html">the netgame <span>•</span></a>
-        <p>Reseñas independientes. Al día con el hardware y software.</p>
+        <p data-i18n="footerDescription">Análisis independientes. Al día con el hardware y el software.</p>
       </div>
-      <div><p class="footer-title">SECCIONES</p><a href="#">Noticias</a><a href="#">Reviews</a><a href="#">Hardware</a></div>
-      <div><p class="footer-title">NOSOTROS</p><a href="#">El equipo</a><a href="#">Ética</a><a href="#">Contacto</a></div>
-      <div><p class="footer-title">SÍGUENOS</p><a href="#">YouTube</a><a href="#">Twitter</a><a href="#">Discord</a></div>
+      <div><p class="footer-title" data-i18n="footerSections">SECCIONES</p><a href="#" data-i18n="footerNews">Noticias</a><a href="#" data-i18n="footerReviews">Análisis</a><a href="#" data-i18n="footerHardware">Hardware</a></div>
+      <div><p class="footer-title" data-i18n="footerAbout">NOSOTROS</p><a href="#" data-i18n="footerTeam">El equipo</a><a href="#" data-i18n="footerEthics">Ética</a><a href="#" data-i18n="footerContact">Contacto</a></div>
+      <div><p class="footer-title" data-i18n="footerFollow">SÍGUENOS</p><a href="#">YouTube</a><a href="#">Twitter</a><a href="#">Discord</a></div>
     </div>
     <div class="footer-bottom container">
-      <span>© 2026 the netgame. Todos los derechos reservados.</span>
-      <span>Privacidad &nbsp;&nbsp; Términos &nbsp;&nbsp; Accesibilidad</span>
+      <span data-i18n="copyright">© 2026 the netgame. Todos los derechos reservados.</span>
+      <span><span data-i18n="footerPrivacy">Privacidad</span> &nbsp;&nbsp; <span data-i18n="footerTerms">Términos</span> &nbsp;&nbsp; <span data-i18n="footerAccessibility">Accesibilidad</span></span>
     </div>
   </footer>
+    <script src="scripts/translations.js"></script>
     <script src="scripts/articles.js"></script>
     <script src="scripts/home.js"></script>
 </body>
@@ -122,7 +131,6 @@
 
 <!--
 TODO: accesibilidad → menu de ajustes con overlay para modo oscuro, modo sepia
-TODO: cambio de idioma
 TODO: hacer mejor los textos y hacer con otros idiomas
 TODO: ver el resto de funcionalidades y añadirlas
 -->

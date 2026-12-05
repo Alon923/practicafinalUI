@@ -3,6 +3,23 @@ function calculateReadingTime(paragraphs) {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
+function calculateRelevance(minutesAgo) {
+  const age = minutesAgo.match(/^HACE (\d+) (MIN|HORA|HORAS|DÍA|DÍAS)$/);
+  if (age) {
+    const minutesPerUnit = {
+      MIN: 1,
+      HORA: 60,
+      HORAS: 60,
+      DÍA: 1440,
+      DÍAS: 1440
+    };
+    return Number(age[1]) * minutesPerUnit[age[2]];
+  }
+
+  if (minutesAgo === "AYER") return 1440;
+  throw new Error(`Formato de antigüedad no reconocido: ${minutesAgo}`);
+}
+
 const articles = [
   {
     id: "horizon-forbidden-west",
@@ -151,3 +168,7 @@ const articles = [
     ]
   }
 ];
+
+articles.forEach((article) => {
+  article.relevance = calculateRelevance(article.minutesAgo);
+});

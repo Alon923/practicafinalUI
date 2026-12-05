@@ -29,7 +29,7 @@ if (featuredStory) {
     <p class="section-label">${escapeHtml(featured.kicker)}</p>
     <h1>${escapeHtml(featured.title)}</h1>
     <p class="summary">${escapeHtml(featured.summary)}</p>
-    <p class="byline">Por ${escapeHtml(featured.author)} · ${escapeHtml(featured.readingTime)} de lectura <span>♧</span></p>
+    <p class="byline">Por ${escapeHtml(featured.author)} · ${calculateReadingTime(featured.body)} min de lectura <span>♧</span></p>
   `;
 }
 
@@ -57,7 +57,7 @@ if (articleGrid) {
       <p class="section-label">${escapeHtml(article.category)}</p>
       <h3><a href="${articleUrl(article)}">${escapeHtml(article.title)}</a></h3>
       <p>${escapeHtml(article.summary)}</p>
-      <span class="byline">${escapeHtml(article.author)} · ${escapeHtml(article.readingTime)} de lectura ♧</span>
+      <span class="byline">${escapeHtml(article.author)} · ${calculateReadingTime(article.body)} min de lectura ♧</span>
     </article>
   `).join("");
 }
@@ -70,7 +70,7 @@ if (weekendFeature) {
       <p class="section-label">LA JUGADA DEL FIN DE SEMANA</p>
       <h2>${escapeHtml(weekend.title)}</h2>
       <p>${escapeHtml(weekend.summary)}</p>
-      <span class="byline">Por ${escapeHtml(weekend.author)} · ${escapeHtml(weekend.readingTime)} de lectura</span>
+      <span class="byline">Por ${escapeHtml(weekend.author)} · ${calculateReadingTime(weekend.body)} min de lectura</span>
       <a class="more-link" href="${articleUrl(weekend)}">Leer la historia&nbsp; →</a>
     </div>
     <div class="split-image image-frame">

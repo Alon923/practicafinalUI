@@ -1,3 +1,8 @@
+function calculateReadingTime(paragraphs) {
+  const wordCount = paragraphs.join(" ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(wordCount / 200));
+}
+
 const articles = [
   {
     id: "horizon-forbidden-west",

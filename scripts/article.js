@@ -34,7 +34,7 @@ if (!article) {
   if (category) category.textContent = article.category;
   if (summary) summary.textContent = article.summary;
   if (author) author.textContent = `Por ${article.author}`;
-  if (readingTime) readingTime.textContent = `${article.readingTime} de lectura`;
+  if (readingTime) readingTime.textContent = `${calculateReadingTime(article.body)} min de lectura`;
   if (date) date.textContent = article.date;
   if (image) {
     image.src = article.image;

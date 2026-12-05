@@ -3,21 +3,30 @@ function calculateReadingTime(paragraphs) {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-function calculateRelevance(minutesAgo) {
-  const age = minutesAgo.match(/^HACE (\d+) (MIN|HORA|HORAS|DÍA|DÍAS)$/);
-  if (age) {
-    const minutesPerUnit = {
-      MIN: 1,
-      HORA: 60,
-      HORAS: 60,
-      DÍA: 1440,
-      DÍAS: 1440
-    };
-    return Number(age[1]) * minutesPerUnit[age[2]];
+const hourInMilliseconds = 60 * 60 * 1000;
+const dayInMilliseconds = 24 * hourInMilliseconds;
+
+function getElapsedMilliseconds(createdAt, now = Date.now()) {
+  const publicationTime = Date.parse(createdAt);
+  if (Number.isNaN(publicationTime)) {
+    throw new Error(`Fecha de publicación no válida: ${createdAt}`);
+  }
+  return Math.max(0, now - publicationTime);
+}
+
+function formatTimeSincePublication(createdAt, now = Date.now()) {
+  const elapsed = getElapsedMilliseconds(createdAt, now);
+  if (elapsed >= dayInMilliseconds) {
+    const days = Math.floor(elapsed / dayInMilliseconds);
+    return `HACE ${days} ${days === 1 ? "DÍA" : "DÍAS"}`;
   }
 
-  if (minutesAgo === "AYER") return 1440;
-  throw new Error(`Formato de antigüedad no reconocido: ${minutesAgo}`);
+  const hours = Math.max(1, Math.floor(elapsed / hourInMilliseconds));
+  return `HACE ${hours} ${hours === 1 ? "HORA" : "HORAS"}`;
+}
+
+function calculateRelevance(createdAt) {
+  return Math.floor(getElapsedMilliseconds(createdAt) / 60000);
 }
 
 const articles = [
@@ -29,7 +38,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "Analizamos el viaje de Aloy, sus combates contra máquinas y su mundo abierto: una aventura de ciencia ficción que invita a explorar sin prisas.",
     author: "Priya Nair",
-    minutesAgo: "HACE 18 MIN",
+    createdAt: "2026-11-05T08:27:00",
     date: "5 de noviembre de 2026",
     image: "https://picsum.photos/seed/horizon-world/1200/620",
     imageAlt: "Mundo de fantasía con máquinas y vegetación",
@@ -48,7 +57,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "El viaje del samurái llega a PC con combates precisos, paisajes abiertos y duelos que mantienen su fuerza.",
     author: "Keiko Fujimori",
-    minutesAgo: "HACE 14 MIN",
+    createdAt: "2026-11-05T16:42:00",
     date: "5 de noviembre de 2026",
     image: "https://picsum.photos/seed/ghost-tsushima/800/480",
     imageAlt: "Paisaje japonés cubierto por el viento",
@@ -66,7 +75,7 @@ const articles = [
     tags: ["News", "Hardware"],
     summary: "Los nuevos datos apuntan a ganancias reales, aunque la experiencia seguirá dependiendo del juego y de la resolución.",
     author: "Marta Vega",
-    minutesAgo: "HACE 16 MIN",
+    createdAt: "2026-11-05T11:53:00",
     date: "5 de noviembre de 2026",
     image: "https://picsum.photos/seed/new-gpu/800/480",
     imageAlt: "Tarjeta gráfica iluminada",
@@ -84,7 +93,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "Civilizaciones históricas, campañas memorables y partidas donde cada decisión económica puede cambiar el campo de batalla.",
     author: "Tomás Ferreira",
-    minutesAgo: "HACE 2 HORAS",
+    createdAt: "2026-11-05T20:12:00",
     date: "5 de noviembre de 2026",
     image: "https://picsum.photos/seed/age-empires/800/480",
     imageAlt: "Ciudad medieval junto a un campo de batalla",
@@ -102,7 +111,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "Las Tierras Intermedias esconden secretos, mazmorras y jefes terribles detrás de cada horizonte.",
     author: "Priya Nair",
-    minutesAgo: "HACE 3 HORAS",
+    createdAt: "2026-11-04T14:31:00",
     date: "4 de noviembre de 2026",
     image: "https://picsum.photos/seed/elden-ring-landscape/800/480",
     imageAlt: "Paisaje de fantasía de Elden Ring",
@@ -121,7 +130,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "Implantes, bandas y decisiones definen a V en una metrópolis donde cada encargo cuenta una historia.",
     author: "Ava Nguyen",
-    minutesAgo: "HACE 5 HORAS",
+    createdAt: "2026-11-04T07:46:00",
     date: "4 de noviembre de 2026",
     image: "https://picsum.photos/seed/cyberpunk-city/800/480",
     imageAlt: "Ciudad futurista iluminada",
@@ -139,7 +148,7 @@ const articles = [
     tags: ["Reviews"],
     summary: "Combate por turnos, compañeros memorables y decisiones que transforman el viaje de principio a fin.",
     author: "Ethan Park",
-    minutesAgo: "HACE 6 HORAS",
+    createdAt: "2026-11-04T22:08:00",
     date: "4 de noviembre de 2026",
     image: "https://picsum.photos/seed/baldurs-gate-party/800/480",
     imageAlt: "Grupo de aventureros en un paisaje fantástico",
@@ -157,7 +166,7 @@ const articles = [
     tags: ["Guides"],
     summary: "Cinco recorridos opcionales que esconden nuevas armas, jefes y lugares capaces de cambiar una partida.",
     author: "David Nair",
-    minutesAgo: "AYER",
+    createdAt: "2026-11-03T09:14:00",
     date: "3 de noviembre de 2026",
     image: "https://picsum.photos/seed/elden-secret/800/480",
     imageAlt: "Ruinas fantásticas bajo un cielo oscuro",
@@ -175,7 +184,7 @@ const articles = [
     tags: ["News", "Hardware"],
     summary: "Mandos personalizados, ediciones especiales y accesorios para PC y consola destacan en la selección de hardware de Xbox para estas fiestas.",
     author: "Lucía Martín",
-    minutesAgo: "HACE 1 DÍA",
+    createdAt: "2026-12-04T11:26:00",
     date: "4 de diciembre de 2026",
     image: "https://picsum.photos/seed/xbox-accessories-2026/1200/620",
     imageAlt: "Mando y accesorios para videojuegos sobre un escritorio",
@@ -193,7 +202,7 @@ const articles = [
     tags: ["News", "Hardware", "Games"],
     summary: "La tecnología de NVIDIA llega al juego de acción y mundo abierto con mejoras de iluminación y materiales, mientras el equipo conserva el control artístico.",
     author: "Sergio Vidal",
-    minutesAgo: "HACE 11 DÍAS",
+    createdAt: "2026-11-24T16:33:00",
     date: "24 de noviembre de 2026",
     image: "https://picsum.photos/seed/where-winds-dlss/800/480",
     imageAlt: "Paisaje de fantasía oriental con canales y montañas",
@@ -211,7 +220,7 @@ const articles = [
     tags: ["News", "Games", "Hardware"],
     summary: "La versión completa dejará atrás el acceso anticipado con nuevas clases, contenido de campaña y compatibilidad con tecnologías GeForce.",
     author: "Noor Haddad",
-    minutesAgo: "HACE 2 DÍAS",
+    createdAt: "2026-12-03T07:09:00",
     date: "3 de diciembre de 2026",
     image: "https://picsum.photos/seed/path-of-exile-2-release/800/480",
     imageAlt: "Aventurero de fantasía frente a un paisaje oscuro",
@@ -229,7 +238,7 @@ const articles = [
     tags: ["News", "Games"],
     summary: "Undead Labs abrirá el acceso anticipado del juego de supervivencia en PC el 2 de marzo y planea desarrollarlo junto a la comunidad.",
     author: "Iván Ortega",
-    minutesAgo: "HACE 3 DÍAS",
+    createdAt: "2026-12-02T19:42:00",
     date: "2 de diciembre de 2026",
     image: "https://picsum.photos/seed/state-of-decay-3/800/480",
     imageAlt: "Supervivientes exploran una ciudad tras un apocalipsis zombi",
@@ -247,7 +256,7 @@ const articles = [
     tags: ["News", "Games"],
     summary: "La mayor expansión del juego hasta ahora abrirá la región de Hangzhou con nuevas historias, actividades y zonas de exploración.",
     author: "Clara Benítez",
-    minutesAgo: "HACE 1 DÍA",
+    createdAt: "2026-12-04T23:11:00",
     date: "4 de diciembre de 2026",
     image: "https://picsum.photos/seed/where-winds-jiangnan/800/480",
     imageAlt: "Canales y puentes iluminados en una ciudad de fantasía",
@@ -260,5 +269,18 @@ const articles = [
 ];
 
 articles.forEach((article) => {
-  article.relevance = calculateRelevance(article.minutesAgo);
+  Object.defineProperties(article, {
+    minutesAgo: {
+      enumerable: true,
+      get() {
+        return formatTimeSincePublication(article.createdAt);
+      }
+    },
+    relevance: {
+      enumerable: true,
+      get() {
+        return calculateRelevance(article.createdAt);
+      }
+    }
+  });
 });

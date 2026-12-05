@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Todas las noticias, reviews, artículos de hardware y guías de the netgame." />
+  <title>Sección · the netgame</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="brand" href="index.html">the netgame <span>•</span></a>
+      <p class="brand-note">News, reviews, and<br />hardware for the next<br />frame.</p>
+      <div class="header-actions">
+        <button aria-label="Buscar">⌕</button>
+        <a href="#">Mi cuenta</a>
+        <span>⚙</span>
+      </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Navegación principal">
+      <a data-category="News" href="categoria.html?tipo=News">News</a>
+      <a data-category="Reviews" href="categoria.html?tipo=Reviews">Reviews</a>
+      <a data-category="Hardware" href="categoria.html?tipo=Hardware">Hardware</a>
+      <a data-category="Guides" href="categoria.html?tipo=Guides">Guides</a>
+      <a href="#">Community</a>
+      <a class="saved" href="#">♧ &nbsp; Noticias guardadas</a>
+    </nav>
+  </header>
+
+  <main class="container category-page">
+    <header class="category-heading">
+      <div>
+        <p class="section-label">THE NETGAME · SECCIONES</p>
+        <h1 id="category-title">Noticias</h1>
+      </div>
+      <p id="category-count" aria-live="polite"></p>
+    </header>
+    <div class="category-grid" id="category-articles"></div>
+    <p class="category-empty" id="category-empty" hidden>No hay artículos en esta sección.</p>
+  </main>
+
+  <script src="scripts/articles.js"></script>
+  <script src="scripts/category.js"></script>
+</body>
+</html>

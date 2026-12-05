@@ -21,6 +21,7 @@ if (!article) {
 
   const title = document.querySelector("#article-page-title");
   const category = document.querySelector("#article-category");
+  const tags = document.querySelector("#article-tags");
   const summary = document.querySelector("#article-summary");
   const author = document.querySelector("#article-author");
   const readingTime = document.querySelector("#article-reading-time");
@@ -32,6 +33,11 @@ if (!article) {
   if (title) title.textContent = article.title;
   if (pageTitle) pageTitle.textContent = article.title;
   if (category) category.textContent = article.category;
+  if (tags) {
+    tags.innerHTML = article.tags.map((tag) => `
+      <a href="categoria.html?tipo=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>
+    `).join("");
+  }
   if (summary) summary.textContent = article.summary;
   if (author) author.textContent = `Por ${article.author}`;
   if (readingTime) readingTime.textContent = `${calculateReadingTime(article.body)} min de lectura`;

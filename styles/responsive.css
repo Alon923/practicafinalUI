@@ -25,7 +25,7 @@
 
   .brand-note,
   .header-actions a,
-  .main-nav a:nth-of-type(n + 4),
+  .main-nav a:nth-of-type(n + 5),
   .saved,
   .ticker-update,
   .ticker time {
@@ -67,4 +67,13 @@
   .article-body {
     font-size: 18px;
   }
+
+  .category-heading h1 { font-size: 34px; }
+
+  .category-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .category-card-copy h2 { font-size: 22px; }
 }

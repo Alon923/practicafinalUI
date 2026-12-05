@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="savedPageTitle">Noticias guardadas · the netgame</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="brand" href="index.html">the netgame <span>•</span></a>
+      <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
+      <div class="header-actions">
+        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <a href="#" data-i18n="account">Iniciar Sesión</a>
+        <div class="language-picker">
+          <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span data-i18n="language">Lenguaje</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="language-menu" id="language-menu" data-language-menu role="menu" hidden>
+            <button type="button" data-language-choice="es" role="menuitem">Español</button>
+            <button type="button" data-language-choice="en" role="menuitem">English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
+      <a href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a href="#" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved active" href="guardadas.html" aria-current="page">♧ &nbsp; <span data-i18n="savedNews">Noticias guardadas</span></a>
+    </nav>
+  </header>
+
+  <main class="container saved-page">
+    <section class="saved-card" aria-labelledby="saved-title">
+      <div class="saved-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 8.25h6M9 11.25h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="saved-eyebrow" data-i18n="savedEyebrow">TU ESPACIO PERSONAL</p>
+      <h1 id="saved-title" data-i18n="savedNotSignedIn">No has iniciado sesión.</h1>
+      <p class="saved-description" data-i18n="savedDescription">Inicia sesión para consultar y organizar las noticias que guardes.</p>
+      <a class="saved-login" href="#" data-i18n="savedSignIn">Inicia sesión aquí</a>
+    </section>
+  </main>
+
+  <script src="scripts/translations.js"></script>
+</body>
+</html>

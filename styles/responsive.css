@@ -70,6 +70,10 @@
 
   .category-heading h1 { font-size: 34px; }
 
+  .saved-page { min-height: auto; }
+
+  .saved-card h1 { font-size: 31px; }
+
   .category-card {
     grid-template-columns: 1fr;
     gap: 10px;

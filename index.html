@@ -63,13 +63,14 @@
         <a href="categoria.html?tipo=Reviews">Explora todas las reviews de juegos&nbsp; →</a>
       </div>
       <div class="filters">
-        <a class="active" href="#">Todas las reviews de juegos</a>
-        <a href="#">PC</a>
-        <a href="#">Consola</a>
-        <a href="#">Periféricos</a>
-        <a href="#">Guías</a>
+        <button class="active" type="button" data-filter="Reviews" aria-pressed="true">Todas las reviews de juegos</button>
+        <button type="button" data-filter="PC" aria-pressed="false">PC</button>
+        <button type="button" data-filter="Consola" aria-pressed="false">Consola</button>
+        <button type="button" data-filter="Periféricos" aria-pressed="false">Periféricos</button>
+        <button type="button" data-filter="Guides" aria-pressed="false">Guías</button>
       </div>
-      <div class="card-grid" id="article-grid"></div>
+      <div class="card-grid" id="article-grid" aria-live="polite"></div>
+      <p class="filter-empty" id="article-grid-empty" hidden>No hay artículos con esta etiqueta.</p>
     </section>
 
     <section class="split-feature" id="weekend-feature"></section>

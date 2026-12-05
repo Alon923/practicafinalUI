@@ -197,19 +197,23 @@
   margin: 16px 0;
 }
 
-.filters a {
+.filters button {
   padding: 5px 12px;
   border: 1px solid #39343f;
   border-radius: 999px;
+  background: transparent;
   color: var(--muted);
+  cursor: pointer;
   font-size: 12px;
 }
 
-.filters a.active {
+.filters button.active {
   border-color: var(--purple-dark);
   background: var(--purple-selected);
   color: var(--purple);
 }
+
+.filter-empty { color: var(--muted); }
 
 .game-card > p {
   font-size: 12px;

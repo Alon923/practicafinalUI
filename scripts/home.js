@@ -47,19 +47,44 @@ if (rail) {
 
 const articleGrid = document.querySelector("#article-grid");
 if (articleGrid) {
-  articleGrid.innerHTML = articles.map((article) => `
-    <article class="game-card">
-      <a class="image-link" href="${articleUrl(article)}">
-        <div class="card-image image-frame">
-          <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" />
-        </div>
-      </a>
-      <p class="section-label">${escapeHtml(article.category)}</p>
-      <h3><a href="${articleUrl(article)}">${escapeHtml(article.title)}</a></h3>
-      <p>${escapeHtml(article.summary)}</p>
-      <span class="byline">${escapeHtml(article.author)} · ${calculateReadingTime(article.body)} min de lectura ♧</span>
-    </article>
-  `).join("");
+  const filters = document.querySelectorAll(".filters button[data-filter]");
+  const emptyState = document.querySelector("#article-grid-empty");
+
+  function renderArticleGrid(filter) {
+    const isPlatformFilter = filter === "PC" || filter === "Consola";
+    const filteredArticles = articles.filter((article) =>
+      article.tags.includes(filter) && (!isPlatformFilter || article.tags.includes("Games"))
+    );
+
+    if (emptyState) emptyState.hidden = filteredArticles.length > 0;
+    articleGrid.innerHTML = filteredArticles.map((article) => `
+      <article class="game-card">
+        <a class="image-link" href="${articleUrl(article)}">
+          <div class="card-image image-frame">
+            <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" />
+          </div>
+        </a>
+        <p class="section-label">${escapeHtml(article.category)}</p>
+        <h3><a href="${articleUrl(article)}">${escapeHtml(article.title)}</a></h3>
+        <p>${escapeHtml(article.summary)}</p>
+        <span class="byline">${escapeHtml(article.author)} · ${calculateReadingTime(article.body)} min de lectura ♧</span>
+      </article>
+    `).join("");
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      filters.forEach((filterButton) => {
+        const isActive = filterButton === button;
+        filterButton.classList.toggle("active", isActive);
+        filterButton.setAttribute("aria-pressed", String(isActive));
+      });
+
+      renderArticleGrid(button.dataset.filter);
+    });
+  });
+
+  renderArticleGrid("Reviews");
 }
 
 const weekend = articles.find((article) => article.weekend) || remaining[0];

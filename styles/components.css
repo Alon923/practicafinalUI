@@ -51,6 +51,61 @@
   color: var(--text);
 }
 
+.header-actions .search-button {
+  padding: 0 2px;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.language-picker {
+  position: relative;
+}
+
+.header-actions .language-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.language-toggle:hover,
+.language-menu button:hover,
+.language-menu button[aria-current="true"] {
+  border-color: var(--purple-dark);
+  color: var(--purple);
+}
+
+.language-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 130px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 35%);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu button {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+}
+
 .ticker time,
 .footer-bottom { color: var(--faint); }
 

@@ -253,7 +253,7 @@
   function formatRelativeTime(amount, unit) {
     if (language === "en") {
       const englishUnit = unit === "day" ? "day" : "hour";
-      return `${amount} ${englishUnit}${amount === 1 ? "" : "s"} ago`;
+      return `${amount} ${englishUnit}${amount === 1 ? "" : "s"} ago`.toLocaleUpperCase(language);
     }
     const spanishUnit = unit === "day"
       ? (amount === 1 ? "DÍA" : "DÍAS")

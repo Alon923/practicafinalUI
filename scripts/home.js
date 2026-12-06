@@ -40,7 +40,7 @@ if (featuredStory) {
     <p class="section-label">${escapeHtml(featured.kicker)}</p>
     <h1>${escapeHtml(featured.title)}</h1>
     <p class="summary">${escapeHtml(featured.summary)}</p>
-    <p class="byline">${i18n.t("by")} ${escapeHtml(featured.author)} · ${i18n.formatReadingTime(calculateReadingTime(featured.body))} <span>♧</span></p>
+    <p class="byline">${i18n.t("by")} ${escapeHtml(featured.author)} · ${i18n.formatReadingTime(calculateReadingTime(featured.body))}</p>
   `;
 }
 
@@ -83,7 +83,7 @@ if (articleGrid) {
           <p class="section-label">${escapeHtml(localized.category)}</p>
           <h3><a href="${articleUrl(article)}">${escapeHtml(localized.title)}</a></h3>
           <p>${escapeHtml(localized.summary)}</p>
-          <span class="byline">${escapeHtml(article.author)} · ${i18n.formatReadingTime(calculateReadingTime(localized.body))} ♧</span>
+          <span class="byline">${escapeHtml(article.author)} · ${i18n.formatReadingTime(calculateReadingTime(localized.body))}</span>
         </article>
       `;
     }).join("");

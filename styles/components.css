@@ -179,6 +179,21 @@
   color: var(--text);
 }
 
+.language-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform 0.2s ease;
+}
+
+.language-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
 .language-toggle:hover,
 .language-menu button:hover,
 .language-menu button[aria-current="true"] {

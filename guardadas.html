@@ -16,7 +16,7 @@
       <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
         <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
-        <a href="#" data-i18n="account">Iniciar Sesión</a>
+        <a href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="account">Iniciar Sesión</a>
         <div class="language-picker">
           <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
             <span data-i18n="language">Lenguaje</span><span aria-hidden="true">⌄</span>
@@ -74,11 +74,35 @@
       <p class="saved-eyebrow" data-i18n="savedEyebrow">TU ESPACIO PERSONAL</p>
       <h1 id="saved-title" data-i18n="savedNotSignedIn">No has iniciado sesión.</h1>
       <p class="saved-description" data-i18n="savedDescription">Inicia sesión para consultar y organizar las noticias que guardes.</p>
-      <a class="saved-login" href="#" data-i18n="savedSignIn">Inicia sesión aquí</a>
+      <a class="saved-login" href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="savedSignIn">Inicia sesión aquí</a>
     </section>
   </main>
 
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <div class="login-dialog-header">
+      <h2 id="login-dialog-title" data-i18n="loginTitle">Iniciar sesión</h2>
+      <button class="login-dialog-close" type="button" aria-label="Cerrar" data-i18n-attr="aria-label:loginClose" data-login-close>&times;</button>
+    </div>
+    <form class="login-form" id="login-form">
+      <label class="login-field" for="login-username">
+        <span data-i18n="loginUsername">Usuario</span>
+        <input id="login-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required />
+      </label>
+      <label class="login-field" for="login-password">
+        <span data-i18n="loginPassword">Contraseña</span>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="64" aria-describedby="login-password-hint" required />
+        <span class="login-password-hint" id="login-password-hint" data-i18n="loginPasswordHint">Mínimo 8 caracteres.</span>
+      </label>
+      <p class="login-error" id="login-error" role="alert" data-i18n="loginServerUnavailable" hidden>Servidor no disponible.</p>
+      <div class="login-dialog-actions">
+        <button class="login-submit" type="submit" data-i18n="loginSubmit">Iniciar sesión</button>
+        <button class="login-register" type="button" data-login-register data-i18n="registerSubmit">Registrarse</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="scripts/translations.js"></script>
+  <script src="scripts/login.js"></script>
   <script src="scripts/accessibility.js"></script>
 </body>
 </html>

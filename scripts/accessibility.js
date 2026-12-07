@@ -22,6 +22,34 @@
   let sepiaSurpriseInterval = null;
   let activeSepiaSurprise = null;
 
+  function addDeuteranopiaImageFilter() {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("style", "position:absolute;width:0;height:0;overflow:hidden");
+
+    const definitions = document.createElementNS(namespace, "defs");
+    const filter = document.createElementNS(namespace, "filter");
+    filter.setAttribute("id", "deuteranopia-image-correction");
+    filter.setAttribute("color-interpolation-filters", "linearRGB");
+
+    const colorMatrix = document.createElementNS(namespace, "feColorMatrix");
+    colorMatrix.setAttribute("type", "matrix");
+    // Viénot 1999 daltonization matrix, defined in linear RGB.
+    colorMatrix.setAttribute("values", `
+      0.79507 0.20492 0 0 0
+      0 1 0 0 0
+      -0.20492 0.20492 1 0 0
+      0 0 0 1 0
+    `);
+
+    filter.append(colorMatrix);
+    definitions.append(filter);
+    svg.append(definitions);
+    document.body.prepend(svg);
+  }
+
   function clearSepiaSurprise() {
     if (!activeSepiaSurprise) return;
 
@@ -166,7 +194,6 @@
     updateSepiaSurpriseTimer();
     // Fin Modo sepia sorpresa
   }
-
   function applyFontSize(selectedIndex) {
     const scale = fontScales[selectedIndex];
     root.style.setProperty("--font-scale", String(scale));
@@ -179,6 +206,7 @@
     localStorage.setItem("the-netgame-font-size", String(selectedIndex));
   }
 
+  addDeuteranopiaImageFilter();
   applyTheme(theme);
   applyFontSize(fontIndex);
 

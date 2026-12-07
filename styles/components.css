@@ -429,7 +429,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 5px rgb(61 49 35 / 35%));
 }
 
 .sepia-surprise-message {
@@ -502,6 +501,18 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
+}
+
+:root[data-theme="deuteranopia"] img {
+  filter: url("#deuteranopia-image-correction");
+}
+
+.sepia-surprise-creature img {
+  filter: drop-shadow(0 4px 5px rgb(61 49 35 / 35%));
+}
+
+:root[data-theme="deuteranopia"] .sepia-surprise-creature img {
+  filter: url("#deuteranopia-image-correction") drop-shadow(0 4px 5px rgb(61 49 35 / 35%));
 }
 
 .image-link:hover img { transform: scale(1.02); }
@@ -903,6 +914,25 @@
 .information-section p {
   margin: 0;
   color: var(--muted);
+}
+
+.information-demo-figure {
+  width: min(100%, 300px);
+  margin: 18px 0 0;
+}
+
+.information-demo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.information-demo-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--font-scale));
 }
 
 .saved-page {

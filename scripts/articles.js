@@ -951,7 +951,7 @@ const articles = [
     title: "Nioh 3 combina samurái y ninja en su entrega más ambiciosa",
     kicker: "ANÁLISIS DE JUEGOS",
     category: "JUEGOS",
-    tags: ["Reviews", "Games", "PC", "PlayStation", "RPG"],
+    tags: ["Reviews", "Games", "PC", "PlayStation", "RPG", "Cooperativo"],
     summary: "Team Ninja abre sus escenarios y permite alternar dos estilos de combate al instante.",
     author: "Keiko Fujimori",
     createdAt: "2026-02-10T12:48:00",

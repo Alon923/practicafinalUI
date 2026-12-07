@@ -338,6 +338,24 @@
   accent-color: var(--purple-dark);
 }
 
+.accessibility-font-reset {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--purple-dark);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--purple);
+  font-size: calc(12px * var(--font-scale));
+  text-align: center;
+}
+
+.accessibility-font-reset:hover,
+.accessibility-font-reset:focus-visible {
+  border-color: var(--purple-dark);
+}
+
 .accessibility-theme-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

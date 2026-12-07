@@ -4,7 +4,7 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
-const categories = ["News", "Reviews", "Hardware", "Guides", "Games", "PC", "Consola", "Periféricos"];
+const categories = ["News", "Reviews", "Hardware", "Guides", "Games", "Acción", "RPG", "Cooperativo", "PC", "Consola", "Periféricos"];
 const i18n = window.netgameI18n;
 const params = new URLSearchParams(window.location.search);
 const requestedCategory = params.get("tipo");

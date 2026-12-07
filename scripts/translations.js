@@ -32,6 +32,7 @@
       accessibilityOptions: "Opciones de accesibilidad",
       accessibilityTitle: "Accesibilidad",
       fontSize: "Tamaño del texto",
+      resetFontSize: "Restablecer",
       colorMode: "Modo de color",
       themeDark: "Oscuro",
       themeLight: "Claro",
@@ -163,6 +164,7 @@
       accessibilityOptions: "Accessibility options",
       accessibilityTitle: "Accessibility",
       fontSize: "Text size",
+      resetFontSize: "Reset",
       colorMode: "Color mode",
       themeDark: "Dark",
       themeLight: "Light",
@@ -275,6 +277,9 @@
       Hardware: "Hardware",
       Guides: "Guías",
       Games: "Juegos",
+      Acción: "Acción",
+      RPG: "Juegos de rol",
+      Cooperativo: "Cooperativo",
       Consola: "Consola",
       Periféricos: "Periféricos"
     },
@@ -284,6 +289,9 @@
       Hardware: "Hardware",
       Guides: "Guides",
       Games: "Games",
+      Acción: "Action",
+      RPG: "Role-playing games",
+      Cooperativo: "Co-op",
       Consola: "Console",
       Periféricos: "Peripherals"
     }

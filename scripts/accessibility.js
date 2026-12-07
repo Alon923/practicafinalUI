@@ -16,6 +16,7 @@
   const menu = document.querySelector("#accessibility-menu");
   const fontInput = document.querySelector("#accessibility-font-size");
   const fontValue = document.querySelector("#accessibility-font-value");
+  const fontResetButton = document.querySelector("[data-font-size-reset]");
   const themeInputs = document.querySelectorAll('input[name="accessibility-theme"]');
   // Modo sepia sorpresa
   let sepiaSurpriseInterval = null;
@@ -204,6 +205,12 @@
   if (fontInput) {
     fontInput.addEventListener("input", () => {
       applyFontSize(Number(fontInput.value));
+    });
+  }
+
+  if (fontResetButton) {
+    fontResetButton.addEventListener("click", () => {
+      applyFontSize(1);
     });
   }
 

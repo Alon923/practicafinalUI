@@ -80,26 +80,20 @@
     const layer = document.createElement("div");
     layer.className = "sepia-surprise-layer";
 
-    const creature = document.createElement("div");
+    const creature = document.createElement("button");
+    creature.type = "button";
     creature.className = "sepia-surprise-creature";
-    creature.setAttribute("aria-hidden", "true");
-    creature.innerHTML = `
-      <svg viewBox="0 0 96 96" focusable="false">
-        <g class="sepia-tentacles" fill="none" stroke="#67401f" stroke-linecap="round" stroke-width="5">
-          <path d="M38 57c-7 7-19 6-21 17-2 9 10 12 17 4"/>
-          <path d="M43 60c-5 10-13 12-10 22 3 8 14 6 18-2"/>
-          <path d="M49 61c-2 11-2 16 5 22 6 6 14-1 11-8"/>
-          <path d="M55 58c3 9 12 11 19 8 9-4 10 8 1 11"/>
-          <path d="M34 55c-9 4-17 1-22 8"/>
-          <path d="M61 53c7 5 16 4 22 0"/>
-        </g>
-        <path d="M34 22c8-8 22-10 33-3 10 7 11 21 7 33-4 12-15 18-26 19-12-2-23-9-26-21-3-11 3-22 12-28Z" fill="#d5a367" stroke="#67401f" stroke-width="3"/>
-        <path d="M29 33c-9 3-12 13-7 24l8-5m40-20c10 3 13 13 8 24l-8-5" fill="#efcc92" stroke="#67401f" stroke-linejoin="round" stroke-width="2.5"/>
-        <path d="M38 24c6-4 17-6 24-2m-27 8c7-4 18-5 28-2m-29 9c8-4 19-4 29-1" fill="none" stroke="#f2d5a6" stroke-linecap="round" stroke-width="2"/>
-        <ellipse cx="65" cy="40" rx="8" ry="9" fill="#fff5df" stroke="#67401f" stroke-width="2"/>
-        <ellipse cx="67" cy="40" rx="3" ry="5" fill="#30241a"/>
-        <circle cx="68" cy="38" r="1.4" fill="#fff"/>
-      </svg>`;
+    creature.setAttribute("aria-label", window.netgameI18n.t("sepiaSurpriseCancel"));
+    const creatureImage = document.createElement("img");
+    creatureImage.src = "imgs/pngtree-cuttlefish-squid-sea-sepia-png-image_12683119-4274957404.png";
+    creatureImage.alt = "";
+    creatureImage.draggable = false;
+    creature.append(creatureImage);
+    creature.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      clearSepiaSurprise();
+    });
 
     const message = document.createElement("div");
     message.className = "sepia-surprise-message";

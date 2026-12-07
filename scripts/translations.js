@@ -10,6 +10,13 @@
       communityEyebrow: "THE NETGAME · COMUNIDAD",
       communityTitle: "Comunidad",
       communityEmpty: "No hay posts todavía.",
+      informationPageTitle: "Información · the netgame",
+      privacyTitle: "Privacidad",
+      privacyDescription: "Esta web es una demo, así que no guardamos ni recopilamos información personal.",
+      termsTitle: "Términos",
+      termsDescription: "Esta web es una demo y no tiene términos ni condiciones de uso.",
+      accessibilitySectionTitle: "Accesibilidad",
+      accessibilityDescription: "El botón con el icono de accesibilidad en la parte superior abre las opciones de accesibilidad.",
       commentsTitle: "Comentarios",
       commentsEmpty: "No hay comentarios todavía.",
       commentLabel: "Tu comentario",
@@ -41,6 +48,7 @@
       // Modo sepia sorpresa
       sepiaSurpriseTitle: "¡Sepia a la vista!",
       sepiaSurpriseAction: "Va a abrir:",
+      sepiaSurpriseCancel: "Cancelar redirección",
       // Fin Modo sepia sorpresa
       readingProgress: "Progreso de lectura",
       navigation: "Navegación principal",
@@ -142,6 +150,13 @@
       communityEyebrow: "THE NETGAME · COMMUNITY",
       communityTitle: "Community",
       communityEmpty: "There are no posts yet.",
+      informationPageTitle: "Information · the netgame",
+      privacyTitle: "Privacy",
+      privacyDescription: "This website is a demo, so we do not store or collect personal information.",
+      termsTitle: "Terms",
+      termsDescription: "This website is a demo and has no terms and conditions of use.",
+      accessibilitySectionTitle: "Accessibility",
+      accessibilityDescription: "The accessibility icon button at the top opens the accessibility options.",
       commentsTitle: "Comments",
       commentsEmpty: "There are no comments yet.",
       commentLabel: "Your comment",
@@ -173,6 +188,7 @@
       // Modo sepia sorpresa
       sepiaSurpriseTitle: "Cuttlefish spotted!",
       sepiaSurpriseAction: "Opening:",
+      sepiaSurpriseCancel: "Cancel redirect",
       // Fin Modo sepia sorpresa
       readingProgress: "Reading progress",
       navigation: "Main navigation",

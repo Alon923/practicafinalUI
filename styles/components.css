@@ -159,6 +159,17 @@
   text-transform: uppercase;
 }
 
+.search-result-match {
+  color: var(--muted-light);
+  font-size: calc(10px * var(--font-scale));
+}
+
+.search-highlight {
+  border-radius: 2px;
+  background: var(--purple-selected);
+  color: var(--text);
+}
+
 .search-result-title {
   color: var(--text);
   font-weight: 600;

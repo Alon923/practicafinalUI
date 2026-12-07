@@ -5,26 +5,99 @@ function normalizeSearchText(value) {
     .toLowerCase();
 }
 
+function getHighlightRanges(text, tokens) {
+  const sourceOffsets = [];
+  let normalized = "";
+  let sourceIndex = 0;
+
+  while (sourceIndex < text.length) {
+    const character = String.fromCodePoint(text.codePointAt(sourceIndex));
+    const start = sourceIndex;
+    sourceIndex += character.length;
+    const normalizedCharacter = normalizeSearchText(character);
+    for (const normalizedUnit of normalizedCharacter) {
+      normalized += normalizedUnit;
+      sourceOffsets.push({ start, end: sourceIndex });
+    }
+  }
+
+  const ranges = [];
+  tokens.forEach((token) => {
+    let searchIndex = 0;
+    let matchIndex = normalized.indexOf(token, searchIndex);
+
+    while (matchIndex !== -1) {
+      const start = sourceOffsets[matchIndex];
+      const end = sourceOffsets[matchIndex + token.length - 1];
+      if (start && end) ranges.push({ start: start.start, end: end.end });
+      searchIndex = matchIndex + token.length;
+      matchIndex = normalized.indexOf(token, searchIndex);
+    }
+  });
+
+  ranges.sort((first, second) => first.start - second.start || first.end - second.end);
+  return ranges.reduce((merged, range) => {
+    const previous = merged[merged.length - 1];
+    if (previous && range.start <= previous.end) {
+      previous.end = Math.max(previous.end, range.end);
+    } else {
+      merged.push(range);
+    }
+    return merged;
+  }, []);
+}
+
+function appendHighlightedText(element, text, tokens) {
+  const source = String(text || "");
+  const ranges = getHighlightRanges(source, tokens);
+  let currentIndex = 0;
+
+  ranges.forEach((range) => {
+    if (range.start > currentIndex) {
+      element.append(document.createTextNode(source.slice(currentIndex, range.start)));
+    }
+    const highlight = document.createElement("mark");
+    highlight.className = "search-highlight";
+    highlight.textContent = source.slice(range.start, range.end);
+    element.append(highlight);
+    currentIndex = range.end;
+  });
+
+  if (currentIndex < source.length) {
+    element.append(document.createTextNode(source.slice(currentIndex)));
+  }
+}
+
+function getSearchResultSummary(localized, tokens) {
+  if (tokens.some((token) => normalizeSearchText(localized.summary).includes(token))) {
+    return localized.summary;
+  }
+
+  const paragraph = localized.body.find((item) =>
+    tokens.some((token) => normalizeSearchText(item).includes(token))
+  );
+  if (!paragraph) return localized.summary;
+
+  const firstRange = getHighlightRanges(paragraph, tokens)[0];
+  if (!firstRange) return paragraph;
+
+  const start = Math.max(0, firstRange.start - 50);
+  const end = Math.min(paragraph.length, firstRange.end + 90);
+  return `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`;
+}
+
 function getArticleSearchScore(article, query, tokens) {
   const localized = window.netgameI18n.localizeArticle(article);
-  const english = article.translations && article.translations.en;
   const tagText = article.tags
-    .map((tag) => `${tag} ${window.netgameI18n.translateTag(tag)}`)
+    .map((tag) => window.netgameI18n.translateTag(tag))
     .join(" ");
   const candidates = [
     { value: localized.title, weight: 20, type: "title" },
-    { value: article.title, weight: 20, type: "title" },
-    { value: english && english.title, weight: 20, type: "title" },
     { value: localized.category, weight: 12, type: "other" },
-    { value: article.category, weight: 12, type: "other" },
     { value: tagText, weight: 12, type: "other" },
     { value: localized.summary, weight: 8, type: "summary" },
-    { value: article.summary, weight: 8, type: "summary" },
-    { value: english && english.summary, weight: 8, type: "summary" },
     { value: article.author, weight: 4, type: "other" },
     { value: localized.body.join(" "), weight: 2, type: "other" },
-    { value: article.body.join(" "), weight: 2, type: "other" },
-    { value: english && english.body.join(" "), weight: 2, type: "other" }
   ];
   const fields = [];
   const seenFields = new Set();
@@ -118,17 +191,39 @@ if (searchButton && searchPanel && searchInput && searchResults) {
 
       const category = document.createElement("span");
       category.className = "search-result-category";
-      category.textContent = localized.category;
+      appendHighlightedText(category, localized.category, tokens);
+
+      const matchingTags = article.tags
+        .map((tag) => window.netgameI18n.translateTag(tag))
+        .filter((tag) => tokens.some((token) => normalizeSearchText(tag).includes(token)));
+      if (matchingTags.length) {
+        const tags = document.createElement("span");
+        tags.className = "search-result-match";
+        matchingTags.forEach((tag, index) => {
+          if (index) tags.append(document.createTextNode(", "));
+          appendHighlightedText(tags, tag, tokens);
+        });
+        link.append(category, tags);
+      } else {
+        link.append(category);
+      }
+
+      if (tokens.some((token) => normalizeSearchText(article.author).includes(token))) {
+        const author = document.createElement("span");
+        author.className = "search-result-match";
+        appendHighlightedText(author, article.author, tokens);
+        link.append(author);
+      }
 
       const title = document.createElement("span");
       title.className = "search-result-title";
-      title.textContent = localized.title;
+      appendHighlightedText(title, localized.title, tokens);
 
       const summary = document.createElement("p");
       summary.className = "search-result-summary";
-      summary.textContent = localized.summary;
+      appendHighlightedText(summary, getSearchResultSummary(localized, tokens), tokens);
 
-      link.append(category, title, summary);
+      link.append(title, summary);
       searchResults.append(link);
     });
   }

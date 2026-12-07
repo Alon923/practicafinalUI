@@ -21,6 +21,10 @@ if (newsletterForm && newsletterError) {
 
 const featured = i18n.localizeArticle(articles.find((article) => article.featured) || articles[0]);
 const remaining = articles.filter((article) => article.id !== featured.id);
+const latestRailArticles = remaining
+  .slice()
+  .sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt))
+  .slice(0, 7);
 
 const latestArticle = articles.reduce((latest, article) =>
   Date.parse(article.createdAt) > Date.parse(latest.createdAt) ? article : latest
@@ -56,7 +60,7 @@ if (featuredStory) {
 
 const rail = document.querySelector("#news-rail");
 if (rail) {
-  rail.innerHTML = remaining.slice(0, 7).map((article) => {
+  rail.innerHTML = latestRailArticles.map((article) => {
     const localized = i18n.localizeArticle(article);
     return `
       <article class="rail-story">

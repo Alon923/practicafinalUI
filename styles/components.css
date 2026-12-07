@@ -682,6 +682,15 @@
   font-size: calc(11px * var(--font-scale));
 }
 
+.newsletter-error {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--purple-dark);
+  background: var(--surface);
+  color: var(--text);
+}
+
 .site-footer { padding-top: 28px; }
 
 .footer-grid {

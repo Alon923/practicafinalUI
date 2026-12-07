@@ -134,10 +134,11 @@
         <h2 data-i18n="newsletterHeadline">Las mejores noticias de videojuegos y hardware, cada día.</h2>
         <p data-i18n="newsletterDescription">Análisis de rendimiento enviados semanalmente.</p>
       </div>
-      <form>
+      <form id="newsletter-form">
         <label class="sr-only" for="email" data-i18n="emailLabel">Tu correo electrónico</label>
         <input id="email" type="email" placeholder="Escribe tu correo" data-i18n-attr="placeholder:emailPlaceholder" required />
         <button type="submit"><span data-i18n="emailSubmit">Quiero recibir noticias</span>&nbsp; →</button>
+        <p class="newsletter-error" id="newsletter-error" role="alert" data-i18n="newsletterServerUnavailable" hidden>No se ha podido conectar al servidor.</p>
         <small data-i18n="emailDisclaimer">Sin spam. Puedes darte de baja cuando quieras.</small>
       </form>
     </div>
@@ -149,8 +150,8 @@
         <a class="brand" href="index.html">the netgame <span>•</span></a>
         <p data-i18n="footerDescription">Análisis independientes. Al día con el hardware y el software.</p>
       </div>
-      <div><p class="footer-title" data-i18n="footerSections">SECCIONES</p><a href="#" data-i18n="footerNews">Noticias</a><a href="#" data-i18n="footerReviews">Análisis</a><a href="#" data-i18n="footerHardware">Hardware</a></div>
-      <div><p class="footer-title" data-i18n="footerAbout">NOSOTROS</p><a href="#" data-i18n="footerTeam">El equipo</a><a href="#" data-i18n="footerEthics">Ética</a><a href="#" data-i18n="footerContact">Contacto</a></div>
+      <div><p class="footer-title" data-i18n="footerSections">SECCIONES</p><a href="categoria.html?tipo=News" data-i18n="footerNews">Noticias</a><a href="categoria.html?tipo=Reviews" data-i18n="footerReviews">Análisis</a><a href="categoria.html?tipo=Hardware" data-i18n="footerHardware">Hardware</a></div>
+      <div><p class="footer-title" data-i18n="footerAbout">NOSOTROS</p><a href="https://uc3m.es" data-i18n="footerTeam">El equipo</a><a href="https://es.wikipedia.org/wiki/%C3%89tica" data-i18n="footerEthics">Ética</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contacto%40uc3m.es" target="_blank" rel="noopener noreferrer" data-i18n="footerContact">Contacto</a></div>
       <div><p class="footer-title" data-i18n="footerFollow">SÍGUENOS</p><a href="#">YouTube</a><a href="#">Twitter</a><a href="#">Discord</a></div>
     </div>
     <div class="footer-bottom container">

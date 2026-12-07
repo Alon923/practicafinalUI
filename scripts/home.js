@@ -9,6 +9,16 @@ function articleUrl(article) {
 }
 
 const i18n = window.netgameI18n;
+const newsletterForm = document.querySelector("#newsletter-form");
+const newsletterError = document.querySelector("#newsletter-error");
+
+if (newsletterForm && newsletterError) {
+  newsletterForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    newsletterError.hidden = false;
+  });
+}
+
 const featured = i18n.localizeArticle(articles.find((article) => article.featured) || articles[0]);
 const remaining = articles.filter((article) => article.id !== featured.id);
 

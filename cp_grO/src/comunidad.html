@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="savedPageTitle">Noticias guardadas · the netgame</title>
-  <link rel="stylesheet" href="styles/base.css" />
-  <link rel="stylesheet" href="styles/layout.css" />
-  <link rel="stylesheet" href="styles/components.css" />
-  <link rel="stylesheet" href="styles/responsive.css" />
+  <title data-i18n="communityPageTitle">Comunidad · the netgame</title>
+  <link rel="stylesheet" href="../style/base.css" />
+  <link rel="stylesheet" href="../style/layout.css" />
+  <link rel="stylesheet" href="../style/components.css" />
+  <link rel="stylesheet" href="../style/responsive.css" />
 </head>
 <body>
   <header class="site-header">
@@ -16,7 +16,7 @@
       <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
       <div class="header-actions">
         <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
-        <a href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="account">Iniciar Sesión</a>
+        <a href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="account">Mi cuenta</a>
         <div class="language-picker">
           <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
             <span data-i18n="language">Lenguaje</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4"></path></svg>
@@ -65,17 +65,20 @@
       <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
       <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
       <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
-      <a href="comunidad.html" data-i18n="navCommunity">Comunidad</a>
-      <a class="saved active" href="guardadas.html" aria-current="page"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="savedNews">Noticias guardadas</span></a>
+      <a class="active" href="comunidad.html" aria-current="page" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved" href="guardadas.html"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
   </header>
 
-  <main class="container saved-page">
-    <section class="saved-card" aria-labelledby="saved-title">
-      <p class="saved-eyebrow" data-i18n="savedEyebrow">TU ESPACIO PERSONAL</p>
-      <h1 id="saved-title" data-i18n="savedNotSignedIn">No has iniciado sesión.</h1>
-      <p class="saved-description" data-i18n="savedDescription">Inicia sesión para consultar y organizar las noticias que guardes.</p>
-      <a class="saved-login" href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="savedSignIn">Inicia sesión aquí</a>
+  <main class="container community-page">
+    <header class="category-heading">
+      <div>
+        <p class="section-label" data-i18n="communityEyebrow">THE NETGAME · COMUNIDAD</p>
+        <h1 data-i18n="communityTitle">Comunidad</h1>
+      </div>
+    </header>
+    <section class="community-empty" aria-labelledby="community-empty-title">
+      <h2 id="community-empty-title" data-i18n="communityEmpty">No hay posts todavía.</h2>
     </section>
   </main>
 
@@ -118,8 +121,8 @@
     </form>
   </dialog>
 
-  <script src="scripts/translations.js"></script>
-  <script src="scripts/login.js"></script>
-  <script src="scripts/accessibility.js"></script>
+  <script src="../script/translations.js"></script>
+  <script src="../script/login.js"></script>
+  <script src="../script/accessibility.js"></script>
 </body>
 </html>

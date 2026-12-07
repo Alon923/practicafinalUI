@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Todas las noticias, reviews, artículos de hardware y guías de the netgame." data-i18n-attr="content:categoryDescription" />
-  <title data-i18n="categoryPageTitle">Sección · the netgame</title>
-  <link rel="stylesheet" href="styles/base.css" />
-  <link rel="stylesheet" href="styles/layout.css" />
-  <link rel="stylesheet" href="styles/components.css" />
-  <link rel="stylesheet" href="styles/responsive.css" />
+  <meta name="description" content="Noticias, análisis y reviews de videojuegos y hardware." data-i18n-attr="content:homeDescription" />
+  <title data-i18n="homeTitle">the netgame · Noticias y análisis</title>
+  <link rel="stylesheet" href="../style/base.css" />
+  <link rel="stylesheet" href="../style/layout.css" />
+  <link rel="stylesheet" href="../style/components.css" />
+  <link rel="stylesheet" href="../style/responsive.css" />
 </head>
 <body>
   <header class="site-header">
@@ -68,27 +68,82 @@
     </div>
 
     <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
-      <a data-category="News" href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
-      <a data-category="Reviews" href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
-      <a data-category="Hardware" href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
-      <a data-category="Guides" href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
-      <a data-category="Games" href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
       <a href="comunidad.html" data-i18n="navCommunity">Comunidad</a>
       <a class="saved" href="guardadas.html"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
+
+    <div class="ticker container">
+      <span class="live" data-i18n="tickerLatest">● ÚLTIMA NOTICIA</span>
+      <a id="ticker-title" href="noticias.html?id=where-winds-meet-jiangnan">Where Winds Meet prepara su expansión Jiangnan para el 25 de diciembre</a>
+      <span class="ticker-arrow">→</span>
+      <span class="ticker-update" data-i18n="tickerPublished">Publicado</span>
+      <time id="ticker-date"></time>
+    </div>
   </header>
 
-  <main class="container category-page">
-    <header class="category-heading">
-      <div>
-        <p class="section-label" data-i18n="categoryEyebrow">THE NETGAME · SECCIONES</p>
-        <h1 id="category-title">Noticias</h1>
+  <main class="container">
+    <section class="hero-layout section-grid">
+      <article class="hero-story" id="featured-story"></article>
+
+      <aside class="news-rail">
+        <div class="rail-heading">
+          <h2 data-i18n="newsReviewsHeading">Noticias y análisis</h2>
+          <span class="live" data-i18n="tickerLive">● EN DIRECTO</span>
+        </div>
+        <div id="news-rail"></div>
+        <a class="more-link" href="categoria.html?tipo=News"><span data-i18n="latestNews">Todas las últimas noticias</span>&nbsp; →</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="review-section section-grid">
+      <div class="section-heading">
+        <h2 data-i18n="bestForGaming">Lo mejor para jugar</h2>
+        <a href="categoria.html?tipo=Reviews"><span data-i18n="allReviews">Todos los análisis de juegos</span>&nbsp; →</a>
       </div>
-      <p id="category-count" aria-live="polite"></p>
-    </header>
-    <div class="category-grid" id="category-articles"></div>
-    <p class="category-empty" id="category-empty" hidden data-i18n="categoryEmpty">No hay artículos en esta sección.</p>
+      <div class="filters">
+        <button class="active" type="button" data-filter="Reviews" aria-pressed="true" data-i18n="allReviews">Todos los análisis de juegos</button>
+        <button type="button" data-filter="PC" aria-pressed="false" data-i18n="filterPC">PC</button>
+        <button type="button" data-filter="Consola" aria-pressed="false" data-i18n="filterConsole">Consola</button>
+        <button type="button" data-filter="Periféricos" aria-pressed="false" data-i18n="filterPeripherals">Periféricos</button>
+        <button type="button" data-filter="Guides" aria-pressed="false" data-i18n="filterGuides">Guías</button>
+      </div>
+      <div class="card-grid" id="article-grid" aria-live="polite"></div>
+      <p class="filter-empty" id="article-grid-empty" hidden data-i18n="filterEmpty">No hay artículos con esta etiqueta.</p>
+    </section>
+
+    <section class="split-feature" id="weekend-feature"></section>
+
+    <div class="trends">
+      <span data-i18n="trending">TENDENCIAS</span>
+      <a href="categoria.html?tipo=Acci%C3%B3n"><span data-i18n="trendAction">Juegos de acción</span>&nbsp; ↗</a>
+      <a href="categoria.html?tipo=RPG"><span data-i18n="trendRPG">Juegos de rol</span>&nbsp; ↗</a>
+      <a href="categoria.html?tipo=Cooperativo"><span data-i18n="trendCoop">Juegos cooperativos</span>&nbsp; ↗</a>
+      <a href="categoria.html?tipo=PC"><span data-i18n="trendPC">Lanzamientos de PC</span>&nbsp; ↗</a>
+    </div>
   </main>
+
+  <section class="newsletter">
+    <div class="newsletter-inner container">
+      <div>
+        <p class="section-label" data-i18n="newsletterLabel">NOTICIAS DIARIAS</p>
+        <h2 data-i18n="newsletterHeadline">Las mejores noticias de videojuegos y hardware, cada día.</h2>
+        <p data-i18n="newsletterDescription">Análisis de rendimiento enviados semanalmente.</p>
+      </div>
+      <form id="newsletter-form">
+        <label class="sr-only" for="email" data-i18n="emailLabel">Tu correo electrónico</label>
+        <input id="email" type="email" placeholder="Escribe tu correo" data-i18n-attr="placeholder:emailPlaceholder" required />
+        <button type="submit"><span data-i18n="emailSubmit">Quiero recibir noticias</span>&nbsp; →</button>
+        <p class="newsletter-error" id="newsletter-error" role="alert" data-i18n="newsletterServerUnavailable" hidden>No se ha podido conectar al servidor.</p>
+        <small data-i18n="emailDisclaimer">Sin spam. Puedes darte de baja cuando quieras.</small>
+      </form>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="footer-grid container">
@@ -105,7 +160,6 @@
       <span><a href="informacion.html#privacidad" data-i18n="footerPrivacy">Privacidad</a> &nbsp;&nbsp; <a href="informacion.html#terminos" data-i18n="footerTerms">Términos</a> &nbsp;&nbsp; <a href="informacion.html#accesibilidad" data-i18n="footerAccessibility">Accesibilidad</a></span>
     </div>
   </footer>
-
   <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
     <div class="login-dialog-header">
       <h2 id="login-dialog-title" data-i18n="loginTitle">Iniciar sesión</h2>
@@ -129,11 +183,16 @@
     </form>
   </dialog>
 
-  <script src="scripts/translations.js"></script>
-  <script src="scripts/login.js"></script>
-  <script src="scripts/accessibility.js"></script>
-  <script src="scripts/articles.js"></script>
-  <script src="scripts/search.js"></script>
-  <script src="scripts/category.js"></script>
+    <script src="../script/translations.js"></script>
+    <script src="../script/login.js"></script>
+    <script src="../script/accessibility.js"></script>
+    <script src="../script/articles.js"></script>
+    <script src="../script/search.js"></script>
+    <script src="../script/home.js"></script>
 </body>
 </html>
+
+<!--
+TODO: hacer mejor los textos y hacer con otros idiomas
+TODO: ver el resto de funcionalidades y añadirlas
+-->

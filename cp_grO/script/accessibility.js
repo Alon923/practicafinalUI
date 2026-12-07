@@ -113,7 +113,7 @@
     creature.className = "sepia-surprise-creature";
     creature.setAttribute("aria-label", window.netgameI18n.t("sepiaSurpriseCancel"));
     const creatureImage = document.createElement("img");
-    creatureImage.src = "imgs/pngtree-cuttlefish-squid-sea-sepia-png-image_12683119-4274957404.png";
+    creatureImage.src = "../images/pngtree-cuttlefish-squid-sea-sepia-png-image_12683119-4274957404.png";
     creatureImage.alt = "";
     creatureImage.draggable = false;
     creature.append(creatureImage);

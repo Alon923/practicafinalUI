@@ -74,7 +74,7 @@
       <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
       <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
       <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
-      <a href="#" data-i18n="navCommunity">Comunidad</a>
+      <a href="comunidad.html" data-i18n="navCommunity">Comunidad</a>
       <a class="saved" href="guardadas.html"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="savedNews">Noticias guardadas</span></a>
     </nav>
   </header>
@@ -101,6 +101,17 @@
         <img id="article-image" src="" alt="" />
       </div>
       <div class="article-body" id="article-body"></div>
+      <section class="article-comments" aria-labelledby="comments-title">
+        <div class="section-heading">
+          <h2 id="comments-title" data-i18n="commentsTitle">Comentarios</h2>
+        </div>
+        <p class="comments-empty" role="status" data-i18n="commentsEmpty">No hay comentarios todavía.</p>
+        <div class="comment-composer">
+          <label for="comment-text" data-i18n="commentLabel">Tu comentario</label>
+          <textarea id="comment-text" rows="4" data-i18n-attr="placeholder:commentPlaceholder" placeholder="Escribe un comentario..."></textarea>
+          <button class="comment-submit" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="commentSignIn">Inicia sesión para comentar</button>
+        </div>
+      </section>
     </article>
 
     <section class="related-section">

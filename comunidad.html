@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="communityPageTitle">Comunidad · the netgame</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="brand" href="index.html">the netgame <span>•</span></a>
+      <p class="brand-note"><span data-i18n="brandNoteLine1"></span><br /><span data-i18n="brandNoteLine2"></span><br /><span data-i18n="brandNoteLine3"></span></p>
+      <div class="header-actions">
+        <button class="search-button" type="button" aria-label="Buscar" data-i18n-attr="aria-label:search">⌕</button>
+        <a href="#" data-login-open aria-haspopup="dialog" aria-controls="login-dialog" data-i18n="account">Mi cuenta</a>
+        <div class="language-picker">
+          <button class="language-toggle" type="button" data-language-toggle aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false">
+            <span data-i18n="language">Lenguaje</span><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4"></path></svg>
+          </button>
+          <div class="language-menu" id="language-menu" data-language-menu role="menu" hidden>
+            <button type="button" data-language-choice="es" role="menuitem">Español</button>
+            <button type="button" data-language-choice="en" role="menuitem">English</button>
+          </div>
+        </div>
+        <div class="accessibility-picker">
+          <button class="accessibility-toggle" type="button" aria-label="Opciones de accesibilidad" data-i18n-attr="aria-label:accessibilityOptions" aria-controls="accessibility-menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="4.5" r="1.5"></circle>
+              <path d="M12 8v5m0-4-5 2m5-2 5 2m-5 2-4 7m4-7 4 7"></path>
+            </svg>
+          </button>
+          <div class="accessibility-menu" id="accessibility-menu" aria-labelledby="accessibility-title" hidden>
+            <h2 id="accessibility-title" data-i18n="accessibilityTitle">Accesibilidad</h2>
+            <div class="accessibility-font-setting">
+              <div class="accessibility-font-heading">
+                <label for="accessibility-font-size" data-i18n="fontSize">Tamaño del texto</label>
+                <output id="accessibility-font-value" for="accessibility-font-size">100%</output>
+              </div>
+              <div class="accessibility-font-control">
+                <span aria-hidden="true">A−</span>
+                <input id="accessibility-font-size" type="range" min="0" max="4" step="1" value="1" />
+                <span aria-hidden="true">A+</span>
+              </div>
+            </div>
+            <fieldset class="accessibility-theme-options">
+              <legend data-i18n="colorMode">Modo de color</legend>
+              <label><input type="radio" name="accessibility-theme" value="dark" /><span data-i18n="themeDark">Oscuro</span></label>
+              <label><input type="radio" name="accessibility-theme" value="light" /><span data-i18n="themeLight">Claro</span></label>
+              <label><input type="radio" name="accessibility-theme" value="sepia" /><span data-i18n="themeSepia">Sepia</span></label>
+              <label><input type="radio" name="accessibility-theme" value="deuteranopia" /><span data-i18n="themeDeuteranopia">Deuteranopía</span></label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Navegación principal" data-i18n-attr="aria-label:navigation">
+      <a href="categoria.html?tipo=News" data-i18n="navNews">Noticias</a>
+      <a href="categoria.html?tipo=Reviews" data-i18n="navReviews">Análisis</a>
+      <a href="categoria.html?tipo=Hardware" data-i18n="navHardware">Hardware</a>
+      <a href="categoria.html?tipo=Guides" data-i18n="navGuides">Guías</a>
+      <a href="categoria.html?tipo=Games" data-i18n="navGames">Juegos</a>
+      <a class="active" href="comunidad.html" aria-current="page" data-i18n="navCommunity">Comunidad</a>
+      <a class="saved" href="guardadas.html"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="savedNews">Noticias guardadas</span></a>
+    </nav>
+  </header>
+
+  <main class="container community-page">
+    <header class="category-heading">
+      <div>
+        <p class="section-label" data-i18n="communityEyebrow">THE NETGAME · COMUNIDAD</p>
+        <h1 data-i18n="communityTitle">Comunidad</h1>
+      </div>
+    </header>
+    <section class="community-empty" aria-labelledby="community-empty-title">
+      <h2 id="community-empty-title" data-i18n="communityEmpty">No hay posts todavía.</h2>
+    </section>
+  </main>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <div class="login-dialog-header">
+      <h2 id="login-dialog-title" data-i18n="loginTitle">Iniciar sesión</h2>
+      <button class="login-dialog-close" type="button" aria-label="Cerrar" data-i18n-attr="aria-label:loginClose" data-login-close>&times;</button>
+    </div>
+    <form class="login-form" id="login-form">
+      <label class="login-field" for="login-username">
+        <span data-i18n="loginUsername">Usuario</span>
+        <input id="login-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="32" required />
+      </label>
+      <label class="login-field" for="login-password">
+        <span data-i18n="loginPassword">Contraseña</span>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="64" aria-describedby="login-password-hint" required />
+        <span class="login-password-hint" id="login-password-hint" data-i18n="loginPasswordHint">Mínimo 8 caracteres.</span>
+      </label>
+      <p class="login-error" id="login-error" role="alert" data-i18n="loginServerUnavailable" hidden>Servidor no disponible.</p>
+      <div class="login-dialog-actions">
+        <button class="login-submit" type="submit" data-i18n="loginSubmit">Iniciar sesión</button>
+        <button class="login-register" type="button" data-login-register data-i18n="registerSubmit">Registrarse</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="scripts/translations.js"></script>
+  <script src="scripts/login.js"></script>
+  <script src="scripts/accessibility.js"></script>
+</body>
+</html>

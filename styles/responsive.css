@@ -25,7 +25,7 @@
 
   .brand-note,
   .header-actions > a,
-  .main-nav a[data-i18n="navCommunity"],
+  .main-nav a[data-i18n="navCommunity"]:not(.active),
   .saved,
   .ticker-update,
   .ticker time {

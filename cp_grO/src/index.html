@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Noticias, análisis y reviews de videojuegos y hardware." data-i18n-attr="content:homeDescription" />
   <title data-i18n="homeTitle">the netgame · Noticias y análisis</title>
+  <link rel="icon" type="image/png" href="../images/dot-clipart-purple-3-1031272160.png" />
   <link rel="stylesheet" href="../style/base.css" />
   <link rel="stylesheet" href="../style/layout.css" />
   <link rel="stylesheet" href="../style/components.css" />
@@ -41,7 +42,7 @@
               <path d="M12 8v5m0-4-5 2m5-2 5 2m-5 2-4 7m4-7 4 7"></path>
             </svg>
           </button>
-          <div class="accessibility-menu" id="accessibility-menu" aria-labelledby="accessibility-title" hidden>
+          <div class="accessibility-menu" id="accessibility-menu" role="group" aria-labelledby="accessibility-title" hidden>
             <h2 id="accessibility-title" data-i18n="accessibilityTitle">Accesibilidad</h2>
             <div class="accessibility-font-setting">
               <div class="accessibility-font-heading">
@@ -82,7 +83,7 @@
       <a id="ticker-title" href="noticias.html?id=where-winds-meet-jiangnan">Where Winds Meet prepara su expansión Jiangnan para el 25 de diciembre</a>
       <span class="ticker-arrow">→</span>
       <span class="ticker-update" data-i18n="tickerPublished">Publicado</span>
-      <time id="ticker-date"></time>
+      <time id="ticker-date" datetime="2026-12-07"></time>
     </div>
   </header>
 
@@ -97,7 +98,6 @@
         </div>
         <div id="news-rail"></div>
         <a class="more-link" href="categoria.html?tipo=News"><span data-i18n="latestNews">Todas las últimas noticias</span>&nbsp; →</a>
-        </div>
       </aside>
     </section>
 

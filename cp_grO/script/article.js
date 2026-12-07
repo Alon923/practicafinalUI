@@ -41,7 +41,10 @@ if (!article) {
   if (summary) summary.textContent = localized.summary;
   if (author) author.textContent = `${i18n.t("by")} ${article.author}`;
   if (readingTime) readingTime.textContent = i18n.formatReadingTime(calculateReadingTime(localized.body));
-  if (date) date.textContent = i18n.formatDate(article.createdAt);
+  if (date) {
+    date.dateTime = article.createdAt;
+    date.textContent = i18n.formatDate(article.createdAt);
+  }
   if (image) {
     image.src = article.image;
     image.alt = localized.imageAlt;

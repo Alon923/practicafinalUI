@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="articlePageTitle">Noticias · the netgame</title>
+  <link rel="icon" type="image/png" href="../images/dot-clipart-purple-3-1031272160.png" />
   <link rel="stylesheet" href="../style/base.css" />
   <link rel="stylesheet" href="../style/layout.css" />
   <link rel="stylesheet" href="../style/components.css" />
@@ -43,7 +44,7 @@
               <path d="M12 8v5m0-4-5 2m5-2 5 2m-5 2-4 7m4-7 4 7"></path>
             </svg>
           </button>
-          <div class="accessibility-menu" id="accessibility-menu" aria-labelledby="accessibility-title" hidden>
+          <div class="accessibility-menu" id="accessibility-menu" role="group" aria-labelledby="accessibility-title" hidden>
             <h2 id="accessibility-title" data-i18n="accessibilityTitle">Accesibilidad</h2>
             <div class="accessibility-font-setting">
               <div class="accessibility-font-heading">
@@ -95,11 +96,11 @@
       <div class="article-meta">
         <span id="article-author"></span>
         <span id="article-reading-time"></span>
-        <time id="article-date"></time>
+        <time id="article-date" datetime="2026-12-04T23:11:00"></time>
         <button class="article-save" type="button" data-login-open aria-haspopup="dialog" aria-controls="login-dialog"><svg class="bookmark-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 4.75h10.5a1 1 0 0 1 1 1v14l-6.25-3.5-6.25 3.5v-14a1 1 0 0 1 1-1Z"></path></svg><span data-i18n="saveArticle">Guardar noticia</span></button>
       </div>
       <div class="article-image image-frame">
-        <img id="article-image" src="" alt="" />
+        <img id="article-image" src="https://picsum.photos/seed/where-winds-jiangnan/800/480" alt="" />
       </div>
       <div class="article-body" id="article-body"></div>
       <section class="article-comments" aria-labelledby="comments-title">

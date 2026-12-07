@@ -381,7 +381,11 @@
     });
 
     const tickerDate = document.querySelector("#ticker-date");
-    if (tickerDate) tickerDate.textContent = formatTickerDate(new Date());
+    if (tickerDate) {
+      const currentDate = new Date();
+      tickerDate.dateTime = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(currentDate.getDate()).padStart(2, "0")}`;
+      tickerDate.textContent = formatTickerDate(currentDate);
+    }
   }
 
   function initializeLanguagePicker() {
